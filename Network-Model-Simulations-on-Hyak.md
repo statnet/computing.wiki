@@ -1,34 +1,13 @@
-This page describes the methods for simulating stochastic network models on Hyak for the CAMP project. This presumes that [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak), [Step 2](https://github.com/statnet/Camp/wiki/Building-R-Packages-on-Hyak), and [Step 3](https://github.com/statnet/Camp/wiki/Rstudio-Server-on-CSDE) tutorials have been digested.
+This page describes the methods for simulating stochastic network models on Hyak for the CAMP project. This presumes that [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak), [Step 2](https://github.com/statnet/Camp/wiki/Building-R-Packages-on-Hyak), and [Step 3](https://github.com/statnet/Camp/wiki/Rstudio-Server-on-CSDE) tutorials have been read.
 
-## Overview of Workflow
-The workflow for CAMP simulations will follow this sequence of events:
-
-1. R scripts will be written on CSDE servers through Rstudio
-2. Those scripts and associated bash shell scripts will be transfer from CSDE to Hyak
-3. The simulation work will be executed on Hyak, and iteratively rerun as necessary
-4. Completed simulation data files will be transferred to CSDE
-
-The following page will step through the process of each of those steps.
-
-## 1. Writing Scripts on CSDE 
-
-#### File Folder Structure
-Within the scenario folder, there should be three subfolders:
-
-* `est` will hold the estimation scripts and Rdata files
-* `code` will hold the R simulation scripts before they are ready to be run
-* `data` will hold the completed simulation data transferred from Hyak
-
-There may be additional folders within the scenario directory, but those are the minimum required. 
+This page is under revision. Some helpful notes are still included below, but contact Sam/Steve for help.
 
 #### R Script
-Each simulation script should be number consecutively from "001" onward, and tracked on a Google Spreadsheet [location here]. The spreadsheet will contain the simulation ID number, a description, and progress notes. The simulation ID number should be consistent with the file name of that set: `sim001.R`. 
-
-Once the simulation script is ready to be run, it should be transferred into the base folder for that scenario. The basic structure of the R script will look like this:
+Example contents of your R simulation script.
 ```r
 library("methods")
+suppressMessages(library("EpiModelHIVmsm"))
 library("EpiModelHPC")
-library("mardham2")
 
 args <- commandArgs(trailingOnly = TRUE)
 simno <- args[1]
@@ -38,34 +17,28 @@ print(fsimno)
 
 load("est/nwstats.rda")
 
-param <- param.mard(nwstats = st)
-init <- init.mard(nwstats = st)
-control <- control.mard(simno = fsimno,
-                        nsteps = 52 * 50,
-                        nsims = 16,
-                        ncores = 16,
-                        save.int = 500,
-                        save.network = TRUE,
-                        save.other = c("attr", "temp"))
+param <- param_msm(nwstats = st)
+init <- init_msm(nwstats = st)
+control <- control_msm(simno = fsimno,
+                       nsteps = 52 * 50,
+                       nsims = 16,
+                       ncores = 16,
+                       save.int = 500,
+                       save.network = TRUE,
+                       save.other = c("attr", "temp"))
 
 netsim_hpc("est/fit.rda", param, init, control,
            save.min = TRUE, save.max = FALSE, compress = "xz")
 ``` 
-The R script thus requires that two files be stored in the `est` subfolder: 
-
-* Network mean statistics that are passed into the parameters, as the output of `calc_nwstats.mard` stored in `nwstats.rda`
-* Fitted network model object, as the output from `EpiModel::netest`, stored in `est/fit.rda`
-
-The model will be simulated using the `EpiModel.hpc::netsim_hpc` function, which sets up the necessary checkpointing and parallelization options.
 
 #### Shell Scripts
-On Hyak, it is necessary to run R batch jobs using a shell script that specifies some job submission options, as well as loads the necessary modules and runs the application. Our shell script, called `runsim.sh`, is flexible so that it may execute any R script. Therefore, it does not need to be changed for each scenario file. The contents of the script are as follows:
+Example contents of your bash shell script, `runsim.sh`:
 ```sh
 #!/bin/bash
 
 ### User specs
 #PBS -N sim$SIMNO
-#PBS -l nodes=1:ppn=16,mem=44gb,feature=16core,walltime=24:00:00
+#PBS -l nodes=1:ppn=16,mem=44gb,feature=16core,walltime=05:00:00
 #PBS -o /gscratch/csde/camp/out
 #PBS -e /gscratch/csde/camp/out
 #PBS -j oe
@@ -83,7 +56,7 @@ ulimit -v $MEMPERTASK
 export MX_RCACHE=0
 
 ### Modules
-module load r_3.2.0
+module load r_3.2.4
 
 ### App
 ALLARGS="${SIMNO} ${PBS_ARRAYID}"
@@ -96,16 +69,15 @@ Rscript sim.R ${ALLARGS}
 The `#PBS` lines set the Hyak job submission options, while the Standard specs lines set a specific issue of memory utilization. The current version of R that we are using for building packages should be loaded. The final line runs the R script in batch mode, pulling from variables for `SIMNO` and `PBS_ARRAYID` and passing them into the R script as necessary.
 
 
-## 2. Transferring Scripts from CSDE to Hyak
-Once the R and shell scripts are written, they should be transferred to Hyak for running. The Linux command `scp` (for secure copy) can be used to move data between Hyak and CSDE. To get started, **log on to Hyak** and make sure you are on a login node to transfer data.
+### Transferring Scripts from CSDE to Hyak
+Once the R and shell scripts are written, they can be transferred to Hyak for running. The Linux command `scp` (for secure copy) can be used to move data between Hyak and CSDE. To get started, **log on to Hyak** and make sure you are on a login node to transfer data.
 
 In [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak#aliases) we described how to set up an `scp` alias that would automate this. Typing `campscr` on Hyak will therefore copy all the files ending with .R or .sh from our shared CSDE folder into our shared Hyak folder.
 ```sh
 alias campscr='scp libra:/net/proj/camp/rdiff/*.[Rs]* /gscratch/csde/camp/'
 ```
-If the scenario folder ever changes from `rdiff`, you can always edit your `.bashrc` or `.bash_profile` file to add a new alias or edit the current `campscr` one.
 
-## 3. Running Scripts on Hyak
+### Running Scripts on Hyak
 Running simulation jobs on Hyak consists of submitting the job and monitoring it for errors. The job submission software on Hyak automates many of these processes.
 
 #### Job Submission
@@ -139,7 +111,7 @@ bash master.sh
 ```
 
 #### Monitoring Jobs
-Once a job is started, it will show up in the job queue. Once a node is free for running it, it will move from an eligible job to an active job. It will stay as an active job until it completes, it errors, or is terminated for some reason. Jobs in the backfill queue that are terminated before they complete will go back into the eligible queue, and be rerun (we use the `EpiModel.hpc` package functionality to make sure that they pick up from where they left off in this case). 
+Once a job is started, it will show up in the job queue. Once a node is free for running it, it will move from an eligible job to an active job. It will stay as an active job until it completes, it errors, or is terminated for some reason.
 
 To check on the status of any jobs, use the `showq -u <username>` command. One example of its output:
 ```sh
@@ -207,7 +179,7 @@ To change a job from batch class to backfill class, use a similar alias:
 alias tobf='mjobctl -m class=bf -m account=csde-bf -m qos=csde-bf'
 ```
 
-## 4. Transferring Data from Hyak to CSDE
+### Transferring Data from Hyak to CSDE
 By default, our R script will save a series of R data files within the `data` subfolder of our shared drive on Hyak. For data analysis purposes, we are interested in transferring the "minimum" files, which are smaller files that are quicker load. In [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak#aliases) we set up an alias, `campdat`, to transfer those data files from Hyak back to CSDE for interactive analysis. Based on the alias definition below, we see what files are transferred and where they end up.
 ```sh
 alias campdat='scp /gscratch/csde/camp/data/*.min.rda libra:/net/proj/camp/rdiff/data'
