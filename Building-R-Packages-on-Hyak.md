@@ -1,11 +1,12 @@
 This page describes how to install R packages on Hyak, which requires some specific steps to login to build nodes. The second section discusses how to use Github repositories on Hyak and build R package from local clones of our packages.
 
 ## Types of Hyak Nodes
-There are three types of nodes on Hyak, and they should be used accordingly:
+There are four types of nodes on Hyak, and they should be used accordingly:
 
-1. *Login nodes* are the nodes that one arrives at when ssh'ing into Hyak. Because they have internet access, these nodes should be used for transferring data between Hyak and CSDE. They are also the nodes from which we submit simulation jobs with `qsub`, as well as monitor those jobs. These nodes should not be used for computationally intensive work, like simulations, or even small-scale jobs like building R packages.
-2. *Build nodes* are nodes specifically meant to be occupied for building software like R packages. They may be used for small-scale jobs like building, and are connected to the internet, so can easily be used to install R packages from within `R` using the standard `install.packages()` function. They should only be used in an "interactive mode", where package installation is done manually (i.e., rather than submitting batch jobs). To connect to a build node, use the `build` alias that was set up in Step 1.
-3. *Compute nodes* are nodes to be used for large-scale simulation jobs. Of the roughly 900 compute nodes on Hyak, CSDE "owns" 14 of them and the rest are owned by other research groups. The next tutorial will detail how to submit simulation jobs to either CSDE nodes, other compute nodes, or both.
+1. *Login nodes* are the nodes that one arrives at when `ssh`'ing into Hyak. Because they have internet access, these nodes should be used for transferring data between Hyak and CSDE or your local computer. They are also the nodes from which we submit simulation jobs with `qsub`, monitor those jobs, and do other file management. These nodes *should not* be used for computationally intensive work, like simulations, or even small-scale tasks like building R packages. If you ever need to load the `R` module (information below), don't do it here.
+2. *Build nodes* are nodes specifically meant to be occupied for building software like R packages. They may be used for small-scale jobs like package installation, and are connected to the internet, so can easily be used to install R packages from within `R` using the `install.packages()` function. They should only be used in an "interactive mode", where package installation is done manually (i.e., rather than submitting batch jobs). To connect to a build node, use the `build` alias that was set up in Step 1. This is shorthand for starting a new job with `qsub` but flagging it with the `-q build` tag, which identifies the job specifically as a build job.
+3. *Compute nodes* are nodes to be used for large-scale simulation jobs. Of the roughly 900 compute nodes on Hyak, CSDE "owns" 13 of them and the rest are owned by other research groups. The next tutorial will detail how to submit simulation jobs to either CSDE nodes, other compute nodes, or both. Briefly, you will always connect to compute nodes by submitting a job with `qsub`. You never connect directly to these nodes with `ssh`.
+4. *Interactive node* This is one node that CSDE "owns" specifically to run interactive computing jobs. Examples would be to run `R` interactively to test out a simulation on a small-scale, or to perform some data analysis. You connect to this node using the `shell` alias described in step 1, which is shorthand for `qsub -q int -I`, which tells Hyak you want a node in the interactive queue and that the job should specifically be interactive. This node is not connected to the internet, so should not be used to build packages or transfer data.
 
 ## R Packages on CRAN
 
@@ -21,59 +22,58 @@ module available
 
 To load R, load the R module (there may a more current R version; it's your preference but more up-to-date is better):
 ```sh
-module load r_3.2.0
+module load r_3.2.4
 ```
 
-Type `R` in the terminal to start R. Start installing packages interactively on CRAN as usual. Start with the `devtools` package. If everything worked then you should see no error messages during the installation.
+Type `R` in the terminal to start R. Start installing packages interactively on CRAN as usual. Start with EpiModel and all of it's dependencies. If everything worked then you should see no error messages during the installation. You will likely get a message asking if you want to use a personal library, and the answer is yes.
 ```r
-install.packages("devtools")
+install.packages("EpiModel", dependencies = TRUE)
 ```
 
-Now install all of Statnet:
+Install any other packages else you use on a regular basis at this point. Please feel free to create a list here for other users:
 ```r
-install.packages("statnet")
+install.packages("bindata")
 ```
-Install everything else you use on a regular basis at this point, including `knitr`, `shiny`, and anything else.
 
-One other package that you should install is `Rmpi`, which requires a different installation process. Quit `R` and  enter the following in the shell:
-```sh
-wget http://cran.r-project.org/src/contrib/Rmpi_0.6-5.tar.gz
-module load r_3.2.0 icc_15.0.2-ompi_1.8.4
-R CMD INSTALL Rmpi_0.6-5.tar.gz --configure-args="--with-Rmpi-include=/sw/openmpi-1.8.4_icc-15.0.2/include --with-Rmpi-libpath=/sw/openmpi-1.8.4_icc-15.0.2/lib --with-Rmpi-type=OPENMPI" --no-test-load
-rm Rmpi_0.6-5.tar.gz
-```
 
 ## R Packages on Github
-Many of the packages that we use are not hosted on CRAN, only on Github. 
+Many of the packages that we use are not hosted on CRAN, only on Github. This includes many of the applied epidemic modeling software package. We have both public and private repositories on Github. The install process is the same for each, but if you try to install one of the packages in a private repository that you do not have access to, you'll get an error message. At that point, contact Sam or Steve and we'll give you access as necessary.
 
-### Public Repositories
-To install packages hosted on *public repositories* in Github, like `EpiModel`, use the `install_github` function in the `devtools` package. You will need to do this on a build node, just like the CRAN packages above; this should not be done on the login nodes.
-```r
-devtools::install_github("statnet/EpiModel")
-devtools::install_github("statnet/EpiModelHPC")
-```
+We used to install these packages directly from github using the `devtools` package directly in `R`, but there have been a number of challenges to getting that package installed on Hyak, so we created an alternative.
 
-### Private Repositories
-To install packages hosted on *private repositories* in Github for which you are a member, like **Camp**, the first step is to clone the repository. Go to your home directory and then load the Git module:
+First, open your `.bashrc` or `.bash_profile` file with `vi` and enter interactive mode (you did the same thing in Step 1 when editing this file to add your aliases). 
 ```sh
-cd
-module load git_2.4.4
+vi .bash_profile
+i
 ```
 
-Then clone the repository for Camp. To do this without having to enter your Github.com password everytime, you need to copy your ssh key to Github.com following [these instructions](https://help.github.com/articles/generating-ssh-keys/#platform-linux).
+Next, copy and paste the following Unix function into your file:
 ```sh
-git clone git@github.com:statnet/Camp.git
+installgit() {
+  module load r_3.2.4;
+  wget -q  https://github.com/$1/$2/archive/master.zip;
+  unzip -q master.zip;
+  R CMD INSTALL "${2}-master/$3"
+  rm -r "${2}-master"
+  rm -r master.zip
+}
 ```
 
-Once you have cloned a repository once, you never need to clone it again (unless the files get deleted and you want to start over). To update a repository by pulling all the most recent changes, go to the directory in which the repository is located and the `pull` down the changes. For example:
+Finally, save and close this file by typing the `Esc` button then `:wq`.
+
+This Unix function will download any R package contained in a Github repository and install it for you. Here's what you will type into the terminal:
 ```sh
-cd ~/Camp
-git pull
+installgit <owner> <repository> <subdirectory>
 ```
 
-Still in the terminal window, in the `Camp` folder in your home directory, build the `mardham2` package:
-```r
-R CMD INSTALL mardham2/
+So for example, to download the Github version of `EpiModel`:
+```sh
+installgit statnet EpiModel
 ```
 
-Voila! Don't forget to `logout` of the build node once you are done building.
+We don't use the subdirectory because the R package is located in the root directory of the repository. As an example where we do, install `tergmLite` with:
+```sh
+installgit statnet tergmLite tergmLite
+```
+
+This R package is located in a subdirectory called `tergmLite` within the main repository.
