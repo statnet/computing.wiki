@@ -1,9 +1,7 @@
-## Helpful Hyak Webpages
+## Helpful Hyak Links
 
-* The [Hyak Wiki](https://sig.washington.edu/itsigs/WIKI_for_Hyak_users)
-* Check the current [Hyak load](https://depts.washington.edu/esciweb/hyak/ganglia/)
-* [Reset your PRN](https://uwnetid.washington.edu/manage/?entrust) if you get the message `Sorry, that's not a good PRN`
-* Change the appearance of your [bash prompt](http://www.cyberciti.biz/tips/howto-linux-unix-bash-shell-setup-prompt.html)
+* The official [Hyak Wiki](https://sig.washington.edu/itsigs/WIKI_for_Hyak_users)
+* At login, do you get the message: `Sorry, that's not a good PRN`? Then [Reset your PRN](https://uwnetid.washington.edu/manage/?entrust) 
 
 ## Hyak Linux Scripts
 Below are some helpful scripts for linux to automate some tedious log-in and file transfer processes.
@@ -64,15 +62,11 @@ Host union
 Host libra
     User <your csde account name>
     HostName libra.csde.washington.edu
-
-Host nori
-    User <your csde account name>
-    HostName nori.csde.washington.edu
 ```
 
 
 ### ssh Keyless Login
-Setting up keyless login allows you to bypass having to enter your password every time you ssh. Unfortunately, this isn't allowed for Hyak, but is for the CSDE terminal servers and will save a lot of time in file transfers.
+Setting up keyless login allows you to bypass having to enter your password every time you ssh. This isn't allowed for Hyak (you will always need your keygen), but it is for the CSDE cluster. This is highly recommended as it will save time when transferring files between Hyak and CSDE or your local computer.
 
 To get started, on your local machine type the following to generate a private-public linked key:
 ```sh
@@ -86,7 +80,7 @@ ssh union mkdir -p .ssh
 cat .ssh/id_rsa.pub | ssh union 'cat >> .ssh/authorized_keys'
 ```
 
-Next, log in to Hyak and follow the similar two steps, but omit the mkdir step since you already made the directory:
+Next, log in to Hyak and follow the similar two steps, but omitting the mkdir step since you already made the directory:
 ```sh
 ssh-keygen -t rsa
 cat .ssh/id_rsa.pub | ssh union 'cat >> .ssh/authorized_keys'
@@ -96,25 +90,34 @@ Finally, test the passwordless logins between local-to-union and hyak-to-union.
 
 
 ### Aliases
-Linux aliases are shortcuts in typing. In each of the alias listings below, one only has to typing what's on the left side of the equals sign will be shorthand for what's on the right side.
+Linux aliases are shortcuts in typing. In each of the alias listings below, typing what is on the left side of the equals sign will be shorthand for what's on the right side. Again, this is a big time saver for often-repeated commands.
 
 Login to hyak. Aliases here are stored in a file called either `.bashrc` or `.bash_profile` in your home directory. To take a look at what's currently in it:
 ```sh
 cat .bashrc
 ```
-If the command reads "no such file", then try it with the `.bash_profile` file.
+If the command reads "no such file", then try it with the `.bash_profile` file. It's unclear why, but it seems like most newer Hyak users have the latter rather than the former file. They both function the same way: the commands you put in here will be automatically `source`'ed in when you log on to Hyak.
 
 
-To edit it, use the `vi` method from above, and add these aliases to your file.
+To edit it, use the `vi` method from above, and consider adding these types of these aliases to your file. These are just examples, and you can always come back and edit this file later.
+
+This is shorthand for changing the directory to your local gscratch folder (where you should save your simulation results). You can name that alias anything you want (not just `gsr`) and you can point it to any folder you want (e.g., you shouldn't just point it to Sam's folder).
 ```sh
-alias camp='cd /gscratch/csde/camp'
-alias campdat='scp /gscratch/csde/camp/data/*.min.rda libra:/net/proj/camp/data'
-alias campest='scp libra:/net/proj/camp/est/*.rda /gscratch/csde/camp/est'
-alias campscr='scp libra:/net/proj/camp/*.[Rs]* /gscratch/csde/camp/'
+alias gsr='cd /gscratch/csde/sjenness'
+```
+
+As you will learn next, there are four types of nodes on the Hyak cluster. These aliases start up jobs on the interactive node and build node, respectively.
+```sh
 alias shell='qsub -q int -l walltime=10:00:00 -I'
 alias build='qsub -q build -l walltime=01:00:00 -I'
 ```
 
-The four aliases above: 1) change the working directory to our shared camp directory; 2) transfer any data files from Hyak onto the relevant shared folder on CSDE; 3) transfer estimation files from CSDE to Hyak; 4) transfer any R or bash shell scripts from CSDE to Hyak.
+The `scp` command is short for secure copy, and it is the way to transfer files between Hyak and outside computers. The first command here transfers data from Hyak to CSDE (and specifically, `.rda` files from that specific folder on Hyak to that specific folder on CSDE's libra node). The second command transfers scripts from CSDE to Hyak (and specifically any files ending with `.R` or `.s` from that specific folder on libra to that specific folder on Hyak).
+```sh
+alias transdat='scp /gscratch/csde/sjenness/project/*.rda libra:~/project/data'
+alias transscr='scp libra:~/project/*.[Rs]* /gscratch/csde/sjenness/project/'
+```
 
 To test whether they were set correctly, `logout` and login again, then type `alias`.
+
+You can set similar aliases on your local computer. If you transferring many files between Hyak and your local computer, be sure to log on to Hyak in one session, then open another session to do the file transfers (otherwise, you'll have to enter your password and keygen number each time).
