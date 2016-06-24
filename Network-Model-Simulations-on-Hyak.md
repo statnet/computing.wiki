@@ -1,4 +1,4 @@
-This page describes the methods for simulating stochastic network models on Hyak for the CAMP project. This presumes that [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak), [Step 2](https://github.com/statnet/Camp/wiki/Building-R-Packages-on-Hyak), and [Step 3](https://github.com/statnet/Camp/wiki/Rstudio-Server-on-CSDE) tutorials have been read.
+This page describes the methods for simulating stochastic network models on Hyak for the CAMP project. This presumes that [Step 1](https://github.com/statnet/computing/wiki/Getting-Started-with-Hyak), [Step 2](https://github.com/statnet/computing/wiki/Building-R-Packages-on-Hyak), and [Step 3](https://github.com/statnet/computing/wiki/Rstudio-Server-on-CSDE) tutorials have been read.
 
 This page is under revision. Some helpful notes are still included below, but contact Sam/Steve for help.
 
@@ -72,7 +72,7 @@ The `#PBS` lines set the Hyak job submission options, while the Standard specs l
 ### Transferring Scripts from CSDE to Hyak
 Once the R and shell scripts are written, they can be transferred to Hyak for running. The Linux command `scp` (for secure copy) can be used to move data between Hyak and CSDE. To get started, **log on to Hyak** and make sure you are on a login node to transfer data.
 
-In [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak#aliases) we described how to set up an `scp` alias that would automate this. Typing `campscr` on Hyak will therefore copy all the files ending with .R or .sh from our shared CSDE folder into our shared Hyak folder.
+In [Step 1](https://github.com/statnet/computing/wiki/Getting-Started-with-Hyak#aliases) we described how to set up an `scp` alias that would automate this. Typing `campscr` on Hyak will therefore copy all the files ending with .R or .sh from our shared CSDE folder into our shared Hyak folder.
 ```sh
 alias campscr='scp libra:/net/proj/camp/rdiff/*.[Rs]* /gscratch/csde/camp/'
 ```
@@ -180,7 +180,7 @@ alias tobf='mjobctl -m class=bf -m account=csde-bf -m qos=csde-bf'
 ```
 
 ### Transferring Data from Hyak to CSDE
-By default, our R script will save a series of R data files within the `data` subfolder of our shared drive on Hyak. For data analysis purposes, we are interested in transferring the "minimum" files, which are smaller files that are quicker load. In [Step 1](https://github.com/statnet/Camp/wiki/Getting-Started-with-Hyak#aliases) we set up an alias, `campdat`, to transfer those data files from Hyak back to CSDE for interactive analysis. Based on the alias definition below, we see what files are transferred and where they end up.
+By default, our R script will save a series of R data files within the `data` subfolder of our shared drive on Hyak. For data analysis purposes, we are interested in transferring the "minimum" files, which are smaller files that are quicker load. In [Step 1](https://github.com/statnet/computing/wiki/Getting-Started-with-Hyak#aliases) we set up an alias, `campdat`, to transfer those data files from Hyak back to CSDE for interactive analysis. Based on the alias definition below, we see what files are transferred and where they end up.
 ```sh
 alias campdat='scp /gscratch/csde/camp/data/*.min.rda libra:/net/proj/camp/rdiff/data'
 ```
