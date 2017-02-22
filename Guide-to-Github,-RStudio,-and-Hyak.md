@@ -1,7 +1,7 @@
 ##Audience and scope
-This document provides a guide to getting set up with [GitHub](#Github), using [RStudio](#Rstudio), and running code through Hyak (a high-performance computing cluster at the University of Washington). This guide is intended for users affiliated with statnet or the Network Modeling Group at the University of Washington, but it could be used more broadly with modifications to the code.
+This document provides a guide to getting set up with [GitHub](#Github), using [RStudio](#Rstudio), and running code through [Hyak](#hyak) (a high-performance computing cluster at the University of Washington). This guide is intended for users affiliated with statnet or the Network Modeling Group at the University of Washington, but it could be used more broadly with modifications to the code.
 
-The big picture is as follows: Software packages and projects are housed on GitHub to facilitate version control and collaboration with Git. RStudio is used to build or edit packages and run analyses. You can access RStudio on your local computer or through the Center for Studies in Demography and Ecology (CSDE) [servers](https://csde.washington.edu/computing/resources/). Large scale simulations and other computationally-intensive tasks are done through Hyak. To transfer files between your local computer, the CSDE server, and Hyak, use a UNIX shell.
+The big picture is as follows: Software packages and projects are housed on GitHub to facilitate version control and collaboration with Git. RStudio is used to build or edit packages and run analyses. You can access RStudio on your local computer or through the Center for Studies in Demography and Ecology (CSDE) [servers](https://csde.washington.edu/computing/resources/). Large scale simulations and other computationally-intensive tasks are done through Hyak. To transfer files between your local computer, the CSDE server, and Hyak, use a [UNIX](#unix) shell.
 
 <a name="Github"></a>
 ##GitHub
@@ -85,9 +85,7 @@ Important notes:
 When you are ready, go to the Build menu and click "Build and Reload." When the process finishes, you should see your new functions in the NAMESPACE page in the main package folder (not the R code). If not, your functions have not been added to the package. Do not try to add functions manually to this page.
 
 
-
 <a name="unix"></a>
-
 ##UNIX 
 UNIX is an operating system that provides a link between the user and the computer through the shell (a command line interpreter). Data in UNIX are organized into files, which are organized into directories. You can access unix using __Terminal__ if you have a Mac or __Git BASH__ or [__Putty__](http://www.putty.org) if you have a Windows computer.
 
@@ -156,7 +154,7 @@ To get you started, some basic commands and shortcuts are outlined below. Note t
       + Type the lines of command you wnat to run
       + Then type `bash script.sh`
 
-
+<a name="hyak"></a>
 ##Hyak
 Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of two clusters, each of which has hundreds of nodes, and each node has 16 processor cores and 128GB of memory. The nodes run on Linux, and there are four types of nodes designed for different tasks:
 
@@ -312,7 +310,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
     
     netsim_hpc("est/fit.rda", param, init, control,
                save.min = TRUE, save.max = FALSE, compress = "xz")
-    ```
+```
 
 - You will also need a shell script, as in the following example, titled `runsim.sh`:
     + This s a PBS (Portable Batch System) jobscript, which contains instructons for the scheduler, sets up the working environment, and executes your production program. Instruction lines start with #PBS, and they tell the scheduler what your program is, how many nodes it uses, and how much memory you need. The Standard specs lines set a specific issue of memory utilization. Make sure the current version of R used to build packages is loaded. The final line runs the R script in batch mode, pulling from variables for SIMN and PBS_ARRAYID and passing them into the R script as necessary.
