@@ -25,9 +25,9 @@ To download and contribute to GitHub repositories on your local computer, you ca
     + Open the repository in RStudio by going to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
     
 - To access __GitHub from the GUI__, download the [Github Desktop app](https://desktop.github.com). From the App, you can clone projects from Github to be used in your local Rstudio by clicking on the plus sign in the upper lefthand corner. Cloning creates a local copy of the repository on your computer, which you can sync with the remote repository on GitHub. First, create a folder on your desktop to store the cloned project. Then select the "clone" option from the top of the window, as shown in the image below. If you've been added to statnet or if you have any repositories of your own, they should appear in the dropdown menu.  
-    ![](/Users/darcywhite/Documents/UW/Dissertation/Software guides and tutorials/Github RStudio and Hyak/Github_tutorial1.tiff)  
+    ![github1](https://cloud.githubusercontent.com/assets/15092539/23193945/21eed768-f860-11e6-9e23-c30853cfae3e.jpg)
     + Then select the the project you want to clone (e.g. Mardham). A box will pop up for you to name your clone and put it in the appropriate folder on your computer. After cloning, create a _branch_ so that you can work on the project in parallel with other users. At the top of the window, click the third icon from the left to create a branch.   
-    ![](/Users/darcywhite/Documents/UW/Dissertation/Software guides and tutorials/Github RStudio and Hyak/Github_tutorial2.tiff)  
+    ![github2](https://cloud.githubusercontent.com/assets/15092539/23194360/7aa79d20-f862-11e6-92da-9fce9cd38fc5.jpg)
     + A graph will appear near the top of the window, showing your branch and the master branch. Any commits you make or any made to the master will be displayed here. If you want the changes you made in your branch to be reflected in the `master` repository, create a `pull request`. This makes your changes public so others can review them. Click the "pull request" button in the upper right, enter a title and description, and submit.
     + Again, to open the repository in RStudio, go to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
     
@@ -64,6 +64,7 @@ After starting a new project with your cloned or branched repository, make sure 
     ```
 - `roxygen2` is a documentation system for R. There are three ways to run roxygen: type `roxygen2::roxygenise()`, type `devtools::document()`, or type `Ctrl + Shift + D` if you're in RStudio. 
     + Once `roxygen2` is loaded, click the Build menu and select "Configure Build Tools." Make sure the root directory is correct, and check the box for "Generate documentation with Roxygen." That will pop up a window, and make sure it looks like this: 
+     ![roxygen](https://cloud.githubusercontent.com/assets/15092539/23195007/70dc744c-f866-11e6-97da-853f260bbf45.jpg)
 
 If you go to the Files tab in the lower right window of RStudio, you should see several folders.
 
@@ -72,14 +73,7 @@ If you go to the Files tab in the lower right window of RStudio, you should see 
 - `src` contains C and C++ source code that needs to be compiled. You probably won't need to interact with these files unless you're developing new pacakges. The aging module is stored in this file for EpiModelHIV, however (as of 12.9.16).
 - `inst` contians test scripts. You can run these to see what the modules are and the order in which they are run. These are useful to run for debugging.
 - `test` has some tests of code. You may want to delete this folder, as changes to the code may violate these previously written tests.
-- Depending on the repository, you may or may not see a `scenarios` folder. This will have examples of setup, estim, and sim files, which can be used as a template for the scripts you will write to run your model. The text below describes what each of these files does, though some of this may not apply to your specific project.  
-    + Setup: set things like population size, time units, degree distribution for specific partnership types (main, casual (aka persistent), and one-off), the distribution of AI rates by partnership type, homophily target statistic, age differences (square root of absolute difference in ages), durations, ages, and role frequencies. Then it creates meanstats and defines the dissolution process.
-    + Estim: This calls on the `st` file to simulate 6 ERGMS - one formation and one dissolution ERGM for each parnership type. The first formula is ```formation.m```, which specifies the formation process for main parnerships. Specifying offset tells R that this parameter is not something that should be estimated. Run the ```fit.m``` model to run the formation model with offsets from the formation formula, target stats defined in the first step, and control settings to prevent model degeneracy. The same process should be repeated for persistent (```formation.p``` and ```fit.p```) and one-off (```formation.i``` and ```fit.i```) networks.
-          - Note, SAN is a function for simulated annealing. It 'sniffs' around to move edges to set the starting network. In ```set.control.ergm```, you can set ```SAN.maxit``` or ```SAN.burning.times``` if there are issues with how the model converges.
-    + Sim.burnin: starts the simulation. You will need to load libraries EpiModelHPC and Mardham2 (depending on your project). It uses the functions ```param.mard```, ```init.mard``` which sets everything up for simulation, and ```control.mard``` which sets control parameters. Simulation.call uses the function ```netsim```, based on est, parameters, init, and control. To list elements in sim, type ```ls(sim)```. This will show an element for epi. Typing ```sim$epi``` will show all relevant parameters.
-    + Sim.fu: This is where Hyak comes in, and it is described in more detail below.
-    + Analysis: This takes the output from the simulation and provides plots of prevalence and whatever else you want.
-  
+- Depending on the repository, you may or may not see a `scenarios` folder. This will have examples of setup, estim, and sim files, which can be used as a template for the scripts you will write to run your model. 
 - If you are running simulations, create new directories for each one, each of which should have setup, estim, and sim files. Don't change the name of these files; if you do, they won't be called appropriately.
 
 ###Editing or creating new modules and functions
