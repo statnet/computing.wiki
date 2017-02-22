@@ -21,40 +21,38 @@ The first step to using GitHub is to sign up with a username and password. Do th
 
 ###Contributing to GitHub repositories
 To download and contribute to GitHub repositories on your local computer, you can use the command-line interface (CLI), the GitHub graphical user interface (GUI), or you can work through RStudio directly.
-
-- To access __GitHub from the command line__, you first need to download and install [Git](https://git-scm.com/). Click "Downloads" and select the download link for your operating system. In the installation process, use the default options. 
-    + To interact with Git, open Git Bash (for Windows users - it should be in the Start Menu) or Terminal (for Mac users). These are both Unix shells. 
-    + Once in the shell, you need to configure your username and email so that your changes to the code will be flagged as coming from your Git account. This [cheat sheet](https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf) is a good reference for setting up and using Git at the command line, and this [tutorial](https://try.github.io/levels/1/challenges/1) will walk you through the basic commands. I'll summarize some of the important steps here: 
-        + To create a new repository, first change the working directory to the folder where you want the repository to be saved. Type `pwd` to see your current directory, and type `cd [directory path]` to change the current directory. 
-        + You may want to make a new directory folder for your repository, which you can do by typing `mkdir [directory_name]`. Then, to create a new repository, type `git init [project-name]`. 
-        + To clone a repository, type `git clone [url]`. 
-        + To create a branch, type `git branch [branchname]`. 
-        + For more on how to use the CLI , go to the section on [Unix](#unix).
-    + Open the repository in RStudio by going to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
+* To access __GitHub from the command line__, you first need to download and install [Git](https://git-scm.com/). Click "Downloads" and select the download link for your operating system. In the installation process, use the default options. 
+  * To interact with Git, open Git Bash (for Windows users - it should be in the Start Menu) or Terminal (for Mac users). These are both Unix shells. 
+  * Once in the shell, you need to configure your username and email so that your changes to the code will be flagged as coming from your Git account. This [cheat sheet](https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf) is a good reference for setting up and using Git at the command line, and this [tutorial](https://try.github.io/levels/1/challenges/1) will walk you through the basic commands. I'll summarize some of the important steps here: 
+    * To create a new repository, first change the working directory to the folder where you want the repository to be saved. Type `pwd` to see your current directory, and type `cd [directory path]` to change the current directory. 
+    * You may want to make a new directory folder for your repository, which you can do by typing `mkdir [directory_name]`. Then, to create a new repository, type `git init [project-name]`. 
+    * To clone a repository, type `git clone [url]`. 
+    * To create a branch, type `git branch [branchname]`. 
+    * For more on how to use the CLI , go to the section on [Unix](#unix).
+  * Open the repository in RStudio by going to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
     
-- To access __GitHub from the GUI__, download the [Github Desktop app](https://desktop.github.com). From the App, you can clone projects from Github to be used in your local Rstudio by clicking on the plus sign in the upper lefthand corner. Cloning creates a local copy of the repository on your computer, which you can sync with the remote repository on GitHub. First, create a folder on your desktop to store the cloned project. Then select the "clone" option from the top of the window, as shown in the image below. If you've been added to statnet or if you have any repositories of your own, they should appear in the dropdown menu.  
+* To access __GitHub from the GUI__, download the [Github Desktop app](https://desktop.github.com). From the App, you can clone projects from Github to be used in your local Rstudio by clicking on the plus sign in the upper lefthand corner. Cloning creates a local copy of the repository on your computer, which you can sync with the remote repository on GitHub. First, create a folder on your desktop to store the cloned project. Then select the "clone" option from the top of the window, as shown in the image below. If you've been added to statnet or if you have any repositories of your own, they should appear in the dropdown menu.  
     ![github1](https://cloud.githubusercontent.com/assets/15092539/23193945/21eed768-f860-11e6-9e23-c30853cfae3e.jpg)
-    + Then select the the project you want to clone (e.g. Mardham). A box will pop up for you to name your clone and put it in the appropriate folder on your computer. After cloning, create a _branch_ so that you can work on the project in parallel with other users. At the top of the window, click the third icon from the left to create a branch.   
+  * Then select the the project you want to clone (e.g. Mardham). A box will pop up for you to name your clone and put it in the appropriate folder on your computer. After cloning, create a _branch_ so that you can work on the project in parallel with other users. At the top of the window, click the third icon from the left to create a branch.   
     ![github2](https://cloud.githubusercontent.com/assets/15092539/23194360/7aa79d20-f862-11e6-92da-9fce9cd38fc5.jpg)
-    + A graph will appear near the top of the window, showing your branch and the master branch. Any commits you make or any made to the master will be displayed here. If you want the changes you made in your branch to be reflected in the `master` repository, create a `pull request`. This makes your changes public so others can review them. Click the "pull request" button in the upper right, enter a title and description, and submit.
-    + Again, to open the repository in RStudio, go to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
+  * A graph will appear near the top of the window, showing your branch and the master branch. Any commits you make or any made to the master will be displayed here. If you want the changes you made in your branch to be reflected in the `master` repository, create a `pull request`. This makes your changes public so others can review them. Click the "pull request" button in the upper right, enter a title and description, and submit.
+  * Again, to open the repository in RStudio, go to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
     
-- To access __repositories directly from RStudio__, go to File -> New Project -> Version Control -> Git, and enter the repository URL, which you can find on GitHub by clicking the geen "Clone or download" button from within a repository page. Within RStudio, there is a tab in the upper right window called Git. From here you can see your changes, make commits, pull, and push. You can also access the command line from within RStudio by going to the Tools menu and selecting "Shell."
+* To access __repositories directly from RStudio__, go to File -> New Project -> Version Control -> Git, and enter the repository URL, which you can find on GitHub by clicking the geen "Clone or download" button from within a repository page. Within RStudio, there is a tab in the upper right window called Git. From here you can see your changes, make commits, pull, and push. You can also access the command line from within RStudio by going to the Tools menu and selecting "Shell."
 
 [Return to top](#top)
 
 <a name="Rstudio"></a>
 ##RStudio
-RStudio is a user interface for R, which you can download [here](https://www.rstudio.com). You can also use RStudio on the CSDE server. You first need to [request](https://csde.washington.edu/services/computing/unix/help.shtml) a CSDE Unix account. Then you can use this link to sign on to the RStudio nori server: https://nori.csde.washington.edu:8787. To login, type your CSDE username and password.
+RStudio is a user interface for R, which you can download [here](https://www.rstudio.com). You can also use RStudio on the CSDE server. You first need to [request](https://csde.washington.edu/services/computing/unix/help.shtml) a CSDE Unix account. Then you can use this [link](https://nori.csde.washington.edu:8787) to sign on to the RStudio nori server. To login, type your CSDE username and password.
 
 ###Coding in R and RStudio
 If you're new to R, there are a lot of helpful guides out there on the Internet. Here are some examples that I've found useful:  
-
-- [R Tutorial](http://www.cyclismo.org/tutorial/R/index.html) by Kelly Black at the University of      Georgia. This guide goes over how to input data, data types, basic operations, plotting, indexing, data management, basic statistical analyses, and programming basics (e.g. if statements, for loops, etc.).  
-- [Try R](http://tryr.codeschool.com/levels/1/challenges/1) on codeschool.com, sponsored by O'Reilly Media. This tutorial has 7 chapters with interactive activities to walk you through how to create variables, define functions, use vectors, matrices, data frames, etc.  
-- [Introduction to R](https://www.datacamp.com/courses/free-introduction-to-r) on DataCamp. In addition to this basic introductory tutorial, DataCamp also has free tutorials on data visualization, data manipulation, dynamic reporting, and many more!  
-- [R Tutorial](http://statnet.csde.washington.edu/EpiModel/nme/prep-tut-R.html) for the [Network Modeling for Epidemics course](http://statnet.csde.washington.edu/EpiModel/nme/index.html). This tutorial describes the basics of R, how to create and perform operations on vectors, matrices, and arrays, how to use data frames,programming for conditional logic, and plotting.   
-- [A Short Introduction to R for Epidemiology ](http://www.bendixcarstensen.com/SPE/R-intro.pdf) by Michael Hills, Martyn Plummer, and Bendix Carstensen. In addition to discussing how to use the [Epi package](https://cran.r-project.org/web/packages/Epi/index.html), it provides a general overview of R commands and functions.   
+* [R Tutorial](http://www.cyclismo.org/tutorial/R/index.html) by Kelly Black at the University of      Georgia. This guide goes over how to input data, data types, basic operations, plotting, indexing, data management, basic statistical analyses, and programming basics (e.g. if statements, for loops, etc.).  
+* [Try R](http://tryr.codeschool.com/levels/1/challenges/1) on codeschool.com, sponsored by O'Reilly Media. This tutorial has 7 chapters with interactive activities to walk you through how to create variables, define functions, use vectors, matrices, data frames, etc.  
+* [Introduction to R](https://www.datacamp.com/courses/free-introduction-to-r) on DataCamp. In addition to this basic introductory tutorial, DataCamp also has free tutorials on data visualization, data manipulation, dynamic reporting, and many more!  
+* [R Tutorial](http://statnet.csde.washington.edu/EpiModel/nme/prep-tut-R.html) for the [Network Modeling for Epidemics course](http://statnet.csde.washington.edu/EpiModel/nme/index.html). This tutorial describes the basics of R, how to create and perform operations on vectors, matrices, and arrays, how to use data frames,programming for conditional logic, and plotting.   
+* [A Short Introduction to R for Epidemiology ](http://www.bendixcarstensen.com/SPE/R-intro.pdf) by Michael Hills, Martyn Plummer, and Bendix Carstensen. In addition to discussing how to use the [Epi package](https://cran.r-project.org/web/packages/Epi/index.html), it provides a general overview of R commands and functions.   
 
 There are also manuals available on the R-project [website](https://www.r-project.org), and on the RStudio [website](https://www.rstudio.com/resources/training/online-learning/).  
 
@@ -64,34 +62,32 @@ In R, you can always type 'help' and the name of the function: ```help(function_
 ###Working with GitHub repositories in RStudio
 After starting a new project with your cloned or branched repository, make sure you have a few important packages loaded.
 
-- `devtools` provides functions to facilitate package development. To install it, type `install.packages("devtools")`. Then load it with `library(devtools)`.
-- Use `devtools` to install packages from GitHub. For example, to install the `EpiModelHIV` package, run the following code.
+* `devtools` provides functions to facilitate package development. To install it, type `install.packages("devtools")`. Then load it with `library(devtools)`.
+* Use `devtools` to install packages from GitHub. For example, to install the `EpiModelHIV` package, run the following code.
     
     ```{r eval=FALSE}
       install.packages("EpiModel", dependencies=TRUE)
       devtools::install_github("statnet/tergmLite", subdir = "tergmLite")
       devtools::install_github("statnet/EpimodelHIV")
     ```
-- `roxygen2` is a documentation system for R. There are three ways to run roxygen: type `roxygen2::roxygenise()`, type `devtools::document()`, or type `Ctrl + Shift + D` if you're in RStudio. 
-    + Once `roxygen2` is loaded, click the Build menu and select "Configure Build Tools." Make sure the root directory is correct, and check the box for "Generate documentation with Roxygen." That will pop up a window, and make sure it looks like this: 
+* `roxygen2` is a documentation system for R. There are three ways to run roxygen: type `roxygen2::roxygenise()`, type `devtools::document()`, or type `Ctrl + Shift + D` if you're in RStudio. 
+  * Once `roxygen2` is loaded, click the Build menu and select "Configure Build Tools." Make sure the root directory is correct, and check the box for "Generate documentation with Roxygen." That will pop up a window, and make sure it looks like this: 
 
      ![roxygen](https://cloud.githubusercontent.com/assets/15092539/23195007/70dc744c-f866-11e6-97da-853f260bbf45.jpg)
 
 If you go to the Files tab in the lower right window of RStudio, you should see several folders.
-
-- `R` has code for all the modules. Modules encode a single core process within the system. The module relates to a concept, and the module function is the realization of that concept. The inputs to the modules are the data structure and parameters. To understand the functions and what data you will need, a good place to start is to go through the modules and note what each one does and what the inputs are.
-- `man` houses automatically-generated manuals associated with the functions. These can be useful reminders, but reading the modules and other files in the R folder is more informative.
-- `src` contains C and C++ source code that needs to be compiled. You probably won't need to interact with these files unless you're developing new pacakges. The aging module is stored in this file for EpiModelHIV, however (as of 12.9.16).
-- `inst` contains test scripts. You can run these to see what the modules are and the order in which they are run. These are useful to run for debugging.
-- `test` has some tests of code. You may want to delete this folder, as changes to the code may violate these previously written tests.
-- Depending on the repository, you may or may not see a `scenarios` folder. This will have examples of setup, estim, and sim files, which can be used as a template for the scripts you will write to run your model. 
-- If you are running simulations, create new directories for each one, each of which should have setup, estim, and sim files. Don't change the name of these files; if you do, they won't be called appropriately.
+* `R` has code for all the modules. Modules encode a single core process within the system. The module relates to a concept, and the module function is the realization of that concept. The inputs to the modules are the data structure and parameters. To understand the functions and what data you will need, a good place to start is to go through the modules and note what each one does and what the inputs are.
+* `man` houses automatically-generated manuals associated with the functions. These can be useful reminders, but reading the modules and other files in the R folder is more informative.
+* `src` contains C and C++ source code that needs to be compiled. You probably won't need to interact with these files unless you're developing new packages. The aging module is stored in this file for EpiModelHIV, however (as of 12.9.16).
+* `inst` contains test scripts. You can run these to see what the modules are and the order in which they are run. These are useful to run for debugging.
+* `test` has some tests of code. You may want to delete this folder, as changes to the code may violate these previously written tests.
+* Depending on the repository, you may or may not see a `scenarios` folder. This will have examples of setup, estim, and sim files, which can be used as a template for the scripts you will write to run your model. 
+* If you are running simulations, create new directories for each one, each of which should have setup, estim, and sim files. Don't change the name of these files; if you do, they won't be called appropriately.
 
 ###Editing or creating new modules and functions
 Important notes:
-
-- If you want to modify some code, __don't edit the original file__. Instead, copy and paste into new files in the same folder as the originals and rename them. Be sure that you update the name wherever the new code/function is called, including in the setup and estim files.
-- Don't delete any of the header "@" information on any files you're revising. This information is important to process the files into the new build.
+* If you want to modify some code, __don't edit the original file__. Instead, copy and paste into new files in the same folder as the originals and rename them. Be sure that you update the name wherever the new code/function is called, including in the setup and estim files.
+* Don't delete any of the header "@" information on any files you're revising. This information is important to process the files into the new build.
 
 When you are ready, go to the Build menu and click "Build and Reload." When the process finishes, you should see your new functions in the NAMESPACE page in the main package folder (not the R code). If not, your functions have not been added to the package. Do not try to add functions manually to this page.
 
@@ -102,102 +98,98 @@ When you are ready, go to the Build menu and click "Build and Reload." When the 
 UNIX is an operating system that provides a link between the user and the computer through the shell (a command line interpreter). Data in UNIX are organized into files, which are organized into directories. You can access unix using __Terminal__ if you have a Mac or __Git BASH__ or [__Putty__](http://www.putty.org) if you have a Windows computer.
 
 There are a bunch of online tutorials on Unix. Here are the links to a few: 
-
-- https://www.tutorialspoint.com/unix/index.htm
-- http://people.ischool.berkeley.edu/~kevin/unix-tutorial/section1.html
-- http://www.washington.edu/computing/unix/startdoc/
+* https://www.tutorialspoint.com/unix/index.htm
+* http://people.ischool.berkeley.edu/~kevin/unix-tutorial/section1.html
+* http://www.washington.edu/computing/unix/startdoc/
 
 To get you started, some basic commands and shortcuts are outlined below. Note that some command syntax is different on Windows, so if something doesn't work, try Googling the command for Windows or using the tutorials above.
-
-- To get help: type `man` then the command name you want to know about, or `<command name> --help`.
-      + Anything in square brackets is an optional argument
-      + To exit the help window, type `q`
--	The $ or > symbols are the shell prompts
-      + If you see the prompt, the shell is ready for you to write commands to it
-      + If you enter a command you didn't want to run, press control-c  to get back to the shell prompt
--	Shortcuts
-      + The up arrow takes you back to last command. You can also type `history` to see a list of the commands you've typed. To repeat the last command type `!!`, to repeat the second-to-last command type `!-1`, to repeat the third-to-last command type `!-2`, etc.
-      + If have started typing a command, control-a will move the cursor to the beginning of the command, and control-e will take you to the end
-      + Tab completion: if you start typing something and hit tab, it will suggest the file name or directory. If there is more than one available file or directory with that same stem, you may need to give it more information.
--	`ls` lists the files in the directory you are in
-      + You can type ls –a to show hidden files
--	Files and directories are organized in a tree with branches. To locate files and folders, you can use absolute paths or relative paths:
-      + Absolute paths list the location starting from the root directory, `/`
-      + Relative paths list the location of a file or folder relative to the current working directory
-      + `~` is a short form to refer to the user directory.
--	Wildcard expansion: 
-      + The star wildcard (`*`) represents any string. It can be combined with characters that you want the command to match on. Some examples are below.
-            +	`rm temp/*` removes everything in the temp folder
-            + `ls *.html *.txt` will list all files with extension .txt or .html
-            + `rm *xxx*` will remove all files in the curent directory with the string "xxx" in the name
-      + The question mark wildcard (`?`) represents a single character, and two question marks represent two characters in succession.
-            + `file ???` returns data on objects that have a name 3 characters in length (including extensions)
-      + The bracket wildcard (`[]`) can represent any of the characters enclosed in brackets
-            + `ls code[1-4]` wll list any fines in the current directory named "code" followed by one of the numbers 1-4.
--	`whoami` will print your login name is
--	`pwd` will print the name of the current working directory.
--	`cd` is the command to change the directory
-      + Type `cd <directory_path>` to change to a directory. This could be an absolute path or a relative path (for example if you want to move into a directory folder within the current directory, just type the name of that folder)
-      + To move up one level, type `cd ..`
--	`mkdir <directory_name>` creates a directory
--	`mv` will move a file to a different directory or rename it.
-      + To move something from some other folder to the current folder, type `mv <current_pathfile> .`. The `.` points to the current directory. So `mv /Users/username/Documents/testfile .` will move the file "testfile" from the Documents folder to the current directory.
-      + to rename something, type `mv <oldfilename> <newfilename>`
-      + _Warning_: if you move something to a new file name that already exists, it will replace it!
--	`cp` will copy a file: `cp notes.txt notescopy.text` will create a copy of notes.txt called notescopy.txt.
-      + To copy a directory, add the optoin `–r`: `cp -r <directoryname> <newdirectoryname>` 
--	`rm` removes a file or directory, e.g. `rm notes.txt`
-      + To remove an entire directory, type `rmdir <directoryname>`. This will only work on empty directories, though.
-      + To remove things in a directory first, type `rm <directoryname>/*`
-      + _Warning_: Once you remove something, you can't get it back. To add a safeguard, you can add teh optoin `-i` so that it will ask you to confirm that you want to remove something. 
-      
--	`file` will give you information about an object. One way you might want to use this is to find out the extension of a file, because that will determine how you can view the file. 
-- To open/view text files:
-      + `cat <filename>` will print the contents of the file
-      + `nano <filename>` opens a text editor. To exit, type control-x
-      + `vi <filename>` opens the vi editor. Type `i` to go from commannd mode to insert (edit) mode. To go back to command mode, hit escape. To learn how to navigate in the vi editor, check out this [page](https://www.tutorialspoint.com/unix/unix-vi-editor.htm). From command mode, type `:w` to save, `:q` to quit, and `:wq` to save and quit.
-- To view pdf files, use `open <filename>`. 
-- `wc -l` will tell you how many lines there are. 
--	`grep` is a way to search for content in files. It will reports the lines of a file that contain the word or string. 
-      + `grep test *.txt` will search all .txt files for the word "test". 
-      + `grep t* *.txt` will sesarch all .txt files for a string beginning with "t"
--	You can create files to run commands together.
-      + Create a file name with extension .sh (shell script) in an editor (`nano` or `vi`). E.g. `nano script.sh`
-      + Type the lines of command you wnat to run
-      + Then type `bash script.sh`
+* To get help: type `man` then the command name you want to know about, or `<command name> --help`.
+  * Anything in square brackets is an optional argument
+  * To exit the help window, type `q`
+* The $ or > symbols are the shell prompts
+  * If you see the prompt, the shell is ready for you to write commands to it
+  * If you enter a command you didn't want to run, press control-c  to get back to the shell prompt
+* Shortcuts
+  * The up arrow takes you back to last command. You can also type `history` to see a list of the commands you've typed. To repeat the last command type `!!`, to repeat the second-to-last command type `!-1`, to repeat the third-to-last command type `!-2`, etc.
+  * If have started typing a command, control-a will move the cursor to the beginning of the command, and control-e will take you to the end
+  * Tab completion: if you start typing something and hit tab, it will suggest the file name or directory. If there is more than one available file or directory with that same stem, you may need to give it more information.
+* `ls` lists the files in the directory you are in
+  * You can type ls –a to show hidden files
+* Files and directories are organized in a tree with branches. To locate files and folders, you can use absolute paths or relative paths:
+  * Absolute paths list the location starting from the root directory, `/`
+  * Relative paths list the location of a file or folder relative to the current working directory
+  * `~` is a short form to refer to the user directory.
+* Wildcard expansion: 
+  * The star wildcard (`*`) represents any string. It can be combined with characters that you want the command to match on. Some examples are below.
+    * `rm temp/*` removes everything in the temp folder
+    * `ls *.html *.txt` will list all files with extension .txt or .html
+    * `rm *xxx*` will remove all files in the current directory with the string "xxx" in the name
+  * The question mark wildcard (`?`) represents a single character, and two question marks represent two characters in succession.
+    * `file ???` returns data on objects that have a name 3 characters in length (including extensions)
+  * The bracket wildcard (`[]`) can represent any of the characters enclosed in brackets
+    * `ls code[1-4]` will list any fines in the current directory named "code" followed by one of the numbers 1-4.
+* `whoami` will print your login name is
+* `pwd` will print the name of the current working directory.
+* `cd` is the command to change the directory
+  * Type `cd <directory_path>` to change to a directory. This could be an absolute path or a relative path (for example if you want to move into a directory folder within the current directory, just type the name of that folder)
+  * To move up one level, type `cd ..`
+* `mkdir <directory_name>` creates a directory
+* `mv` will move a file to a different directory or rename it.
+  * To move something from some other folder to the current folder, type `mv <current_pathfile> .`. The `.` points to the current directory. So `mv /Users/username/Documents/testfile .` will move the file "testfile" from the Documents folder to the current directory.
+  * To rename something, type `mv <oldfilename> <newfilename>`
+  * _Warning_: if you move something to a new file name that already exists, it will replace it!
+* `cp` will copy a file: `cp notes.txt notescopy.text` will create a copy of notes.txt called notescopy.txt.
+  * To copy a directory, add the option `–r`: `cp -r <directoryname> <newdirectoryname>` 
+* `rm` removes a file or directory, e.g. `rm notes.txt`
+  * To remove an entire directory, type `rmdir <directoryname>`. This will only work on empty directories, though.
+  * To remove things in a directory first, type `rm <directoryname>/*`
+  * _Warning_: Once you remove something, you can't get it back. To add a safeguard, you can add the option `-i` so that it will ask you to confirm that you want to remove something. 
+* `file` will give you information about an object. One way you might want to use this is to find out the extension of a file, because that will determine how you can view the file. 
+* To open/view text files:
+  * `cat <filename>` will print the contents of the file
+  * `nano <filename>` opens a text editor. To exit, type control-x
+  * `vi <filename>` opens the vi editor. Type `i` to go from command mode to insert (edit) mode. To go back to command mode, hit escape. To learn how to navigate in the vi editor, check out this [page](https://www.tutorialspoint.com/unix/unix-vi-editor.htm). From command mode, type `:w` to save, `:q` to quit, and `:wq` to save and quit.
+* To view pdf files, use `open <filename>`. 
+* `wc -l` will tell you how many lines there are. 
+* `grep` is a way to search for content in files. It will reports the lines of a file that contain the word or string. 
+  * `grep test *.txt` will search all .txt files for the word "test". 
+  * `grep t* *.txt` will search all .txt files for a string beginning with "t"
+* You can create files to run commands together.
+  * Create a file name with extension .sh (shell script) in an editor (`nano` or `vi`). E.g. `nano script.sh`
+  * Type the lines of command you want to run
+  * Then type `bash script.sh`
 
 [Return to top](#top)
 
 <a name="hyak"></a>
 ##Hyak
 Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of two clusters, each of which has hundreds of nodes, and each node has 16 processor cores and 128GB of memory. The nodes run on Linux, and there are four types of nodes designed for different tasks:
-
-- __Login nodes__: These are the nodes you arrive to when `ssh`ing into hyak. They are used for:
-          + Transferring data between hyak, CSDE, and your local computer.
+* __Login nodes__: These are the nodes you arrive to when `ssh`ing into Hyak. They are used for:
+          + Transferring data between Hyak, CSDE, and your local computer.
           + Submitting simulation jobs with `qsub`, monitoring these jobs, and other file management,
           These nodes are _not_ used for simulations, building R packages, or other computationally intense work.
-- __Build nodes__: These are the nodes you should use for buildling software like R packages and for small-scale tasks like package installation. They are connected to the internet, so you can install packages using the `install.packages()` function. Use these in interactive mode, wherein package installation is done manually as opposed to in batch jobs. To connect, use the `build` alias defined above. This starts a new job with `qsub` but flags it with the `q build` tag, which identifies the job as a build job. The default walltime is 30 minutes and the max is 8 hours. 
-- __Compute nodes__: These are designed for large-scale simulations. CSDE and other research groups have "ownership" of some of these nodes. To connect to compute nodes, submit a job with `qsub`, rather than by tryign to connect directly with `ssh`. The next section describes in more detail how to submit simulation jobs to CSDE nodes and/or other nodes. To exit computing nodes and return to the login node, type `exit`.
-- __Interactive node__: CSDE owns an interactive node specifically for running interactive computing jobs, such as running R interactively to test a simulation on small-scale or perform some data analsis. To connect to this node, use the `shell` alias defined above, which is shorthand for `qsub -q int -I`. This code tells hyak that you want a node in the interactive queue and that the job is interacive. This node is _not_ connected to the internet, so don't try to use it to build packages or transfer data. It make take a few minutes for the scheduler to get resources available. The default walltime is 60 minutes.
+* __Build nodes__: These are the nodes you should use for building software like R packages and for small-scale tasks like package installation. They are connected to the internet, so you can install packages using the `install.packages()` function. Use these in interactive mode, wherein package installation is done manually as opposed to in batch jobs. To connect, use the `build` alias defined above. This starts a new job with `qsub` but flags it with the `q build` tag, which identifies the job as a build job. The default walltime is 30 minutes and the max is 8 hours. 
+* __Compute nodes__: These are designed for large-scale simulations. CSDE and other research groups have "ownership" of some of these nodes. To connect to compute nodes, submit a job with `qsub`, rather than by trying to connect directly with `ssh`. The next section describes in more detail how to submit simulation jobs to CSDE nodes and/or other nodes. To exit computing nodes and return to the login node, type `exit`.
+* __Interactive node__: CSDE owns an interactive node specifically for running interactive computing jobs, such as running R interactively to test a simulation on small-scale or perform some data analysis. To connect to this node, use the `shell` alias defined above, which is shorthand for `qsub -q int -I`. This code tells Hyak that you want a node in the interactive queue and that the job is interactive. This node is _not_ connected to the internet, so don't try to use it to build packages or transfer data. It make take a few minutes for the scheduler to get resources available. The default walltime is 60 minutes.
 
 ###Setting up your account and logging in
 1. **Get an account**
   * To get an account, you need to have a UW NetID and an account sponsor. Typically the leading faculty member on the research group or the IT director of the academic unit. 
-    * CSDE affiliates can access through CSDE: on this [page](https://csde.washington.edu/computing/resources/#Unix_HighPerformance) click "High-Performance CSDE Unix/Linux Systems" under the "Unix Systems" heading to learn how to get access to the CSDE Hyad nodes. 
+    * CSDE affiliates can access through CSDE: on this [page](https://csde.washington.edu/computing/resources/#Unix_HighPerformance) click "High-Performance CSDE Unix/Linux Systems" under the "Unix Systems" heading to learn how to get access to the CSDE Hyak nodes. 
     * If you are a UW student, you can also join the [UW HPC Club](http://students.washington.edu/hpcc/getting-started-on-hyak/) and access the STF nodes.
 
 2. **Get a security token**
   * You will need a **security token** (also known as an entrust token or PRN) form UW IT. This takes a couple of days after you fill out this [form](https://uw.service-now.com/uwc.do?sysparm_direct=true#/catalog_order/ce16281e6fe8060054aafd16ad3ee426). 
-  * If you don't use Hyak very often, your PRN may not work. If this occurs, resynch your entrust token [here](https://uwnetid.washington.edu/manage/?entrust). Under "Synchronize Token," enter the 8-digit number that shows up when you hold down the green power key on your token. You should then see a message that says "Token synchronization successful."
+  * If you don't use Hyak very often, your PRN may not work. If this occurs, re-synch your entrust token [here](https://uwnetid.washington.edu/manage/?entrust). Under "Synchronize Token," enter the 8-digit number that shows up when you hold down the green power key on your token. You should then see a message that says "Token synchronization successful."
 
 3. **Add Lolo and Hyak to your computing services**
   * Click [here](https://uwnetid.washington.edu/manage/?service) to add the Hyak and Lolo servers to your active computing services. Under "Inactive Services," check the boxes for Hyak and Lolo, and click subscribe. If you have successfully subscribed, Hyak and Lolo will appear under "Active Services," though you may need to refresh the page a few times. Note, you will not be able to subscribe to these services until your Hyak account has been approved.  
 
-4. **Connecting to hyak**
+4. **Connecting to Hyak**
   * The most basic (and inefficient) approach to logging in:
     * In your shell program (e.g. bash or terminal), type `ssh -X your_netid@hyak.washington.edu` (replacing "your_netid" with your UW netid).
     * It will prompt you for a password. In the shell, it will not show anything as you type a password, but it is  processing what you type.
-    * Then it will prompt you to enter your PRN. Hold down the power button on your entrust token until you get a number. Enter that number into the shell. This should complete the authentication process and connect you to hyak.
+    * Then it will prompt you to enter your PRN. Hold down the power button on your entrust token until you get a number. Enter that number into the shell. This should complete the authentication process and connect you to Hyak.
   
   * A more streamlined approach
     * Set up an ssh Config file so you can use short logins at the terminal. In the shell program on your local computer, type:
@@ -227,7 +219,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
           User <your csde account name>
           HostName nori.csde.washington.edu
       ```
-    * To save and close `vi`, press the `esc` key then type `:wq`.
+      * To save and close `vi`, press the `esc` key then type `:wq`.
     * Now in the CLI window, you can log onto Hyak with just `ssh hyak`. It will prompt you for your UW netid password and the PRN from your entrust token.
     * Once in Hyak, set up the config file there to easily switch between Hyak and CSDE linux nodes. Follow the steps above to move to the `.ssh` directory and open or create a `config` file to edit with `vi`. In the editor, enter these lines:
       ```{r eval=FALSE}
@@ -241,7 +233,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
       ```
     
   * To bypass having to enter your password every time you access the CSDE cluster, do the following:
-    * Type this code on the command line in your local machine (to log out of hyak type `logout` on the command line, or open a new shell window): `ssh-keygen -t rsa`. If you are prompted for a file name or password, hit enter until a public key is created.
+    * Type this code on the command line in your local machine (to log out of Hyak type `logout` on the command line, or open a new shell window): `ssh-keygen -t rsa`. If you are prompted for a file name or password, hit enter until a public key is created.
     * Add that key into your authorized key file on union:
       ```{r eval=FALSE}
           ssh union mkdir -p .ssh
@@ -252,17 +244,17 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
           ssh-keygen -t rsa
           cat .ssh/id_rsa.pub | ssh union 'cat >> .ssh/authorized_keys'
       ```
-    * Test the passwordless login between local-to-union and hyak-to-union.
-    * This will save time when transferring files between Hyak and CSDE to your local computer. (*NOTE: If you have a Mac computer, you don't really __need__ to use the CSDE servers for anything - you could just use R or RStudio on your local computer for basic estimation and analysis and then submit your runs to hyak through terminal. However, there are added benefits to using the CSDE RStudio server: the server backs everything up regularly, and you can have code running even when your laptop is closed and you are off to lunch. For Windows users, the transfer of files from the local computer to hyak is more cumbersome, so it's easier to use the CSDE servers.*)
+    * Test the passwordless login between local-to-CSDE and Hyak-to-CSDE.
+    * This will save time when transferring files between Hyak and CSDE to your local computer. (*NOTE: If you have a Mac computer, you don't really __need__ to use the CSDE servers for anything - you could just use R or RStudio on your local computer for basic estimation and analysis and then submit your runs to Hyak through terminal. However, there are added benefits to using the CSDE RStudio server: the server backs everything up regularly, and you can have code running even when your laptop is closed and you are off to lunch. For Windows users, the transfer of files from the local computer to Hyak is more cumbersome, so it's easier to use the CSDE servers.*)
   * If you have trouble connecting to Hyak, check out the [Hyak wiki](http://wiki.cac.washington.edu/display/hyakusers/Logging+In) - the issue may be with your DHCP configuration or with your shell, and the wiki has instructions for how to troubleshoot. 
 
 ###Setting up aliases
-* Aliases in Linux are shortcuts in typing commands.
+* Aliases in Linux are command shortcuts.
   * Log in to Hyak. Aliases are stored in a file called either `.bashrc` or `.bash_profile` in your home directory.
     * Look at what's currently in it `cat .bashrc`. If it says "no such file", try with `.bash_profile`.
     * Use `vi` to edit the file and add aliases such as those below. These are examples, so you can add new ones that are relevant to your project.
       * `alias gsr='cd /gscratch/csde/your_username'`: This changes the directory to your local gscratch folder (where you should save your simulation results). You can name that alias anything you want and you can point it to any folder you want (you should change it so that "your_username" is replaced with your CSDE username).
-      * `alias shell='qsub -q int -l walltime=10:00:00 -I'` and `alias build='qsub -q build -l walltime=01:00:00 -I'` These aliases start up jobs on the interactive node and build node (2 of hyak's 4 types of nodes), respectively.
+      * `alias shell='qsub -q int -l walltime=10:00:00 -I'` and `alias build='qsub -q build -l walltime=01:00:00 -I'` These aliases start up jobs on the interactive node and build node (2 of Hyak's 4 types of nodes), respectively.
       * `alias transdat='scp /gscratch/csde/your_username/project/*.rda libra:~/project/data'` and `alias transscr='scp libra:~/project/*.[Rs]* /gscratch/csde/your_username/project/'`: The scp (secure copy) command transfers files safely between hyak and outside computers. The first of these commands transfers data from Hyak to CSDE (and, specifically, `.rda` files from that specific folder on Hyak to that specific folder on CSDE's libra node). The second transfers scripts from CSDE to Hyak (specifically any files ending with `.R` or `.s` from that specific folder on libra to that specific folder on Hyak).
     * To test if these worked correctly, type `logout` and then login again and type `alias`.
     * Similar aliases can be defined for your local computer. 
@@ -271,12 +263,12 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
 ###Loading and building packages
 * Using the build nodes to load R packages from CRAN
   * To use Hyak for R computing or analysis, you will need to load your R library onto Hyak. The first step is to log on to a build node by typing `build` (if you've defined a "build" alias, as described above). The software is loaded in "modules". To see the modules available on Hyak, type `module available`. 
-    * Load the R module (you can specify the version number so load more up-to-date versions of R, which are usually better if they are listed as available modules): `module load r_3.2.5`. 
+    * Load the R module (you can specify the version number to load more up-to-date versions of R, which are usually better if they are listed as available): `module load r_3.2.5`. 
     * Type `R` in the command line to start R. Then start installing packages interactively on CRAN as you would in your R or RStudio command line. Start with EpiModel and it's dependencies: `install.packages("EpiModel", dependencies=TRUE)`. If it worked, you should see no error messages during the installation. You will most likely get a message asking if you want a personal library, and the answer is yes.
     * Type `q()` to exit R.
     
 * Installing packages from Github
-  * Since many packages are not hosted on CRAN, only on Github, we need to take a different approach to install them. Some packages are in private repositories, so you won't be able to install them unless you get access from the owner. There are some issues with using `devtools` running correctly on hyak, so we use this alternative stragegy:
+  * Since many packages are not hosted on CRAN, only on Github, we need to take a different approach to install them. Some packages are in private repositories, so you won't be able to install them unless you get access from the owner. There are some issues with using `devtools` running correctly on Hyak, so we use this alternative strategy:
     * Use `vi` to open `.bashrc` or `.bash_profile` and press `i` to enter interactive mode (this process is explained above in step 5). 
     * Paste the following function into the file:
                     
@@ -291,7 +283,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
         }
       ```
           
-    * Then save and close the file by typing `esc` and then `:wq`. This function will download any R package in a Git repository and install it for you. To do this, type `installgit <owner> <repository> <subdirectory>` into the command line. For example to get the Github version of EpiModelHIV, we'd type `installgit statnet EpiModelHIV`. In this case we don't need to specify a subdirectory because the package is in the root directory of the repository. But with soemthing like `tergmLite`, you'd need to specify the subdirectory: `installgit statnet tergmLite tergmLite`.
+    * Then save and close the file by typing `esc` and then `:wq`. This function will download any R package in a Git repository and install it for you. To do this, type `installgit <owner> <repository> <subdirectory>` into the command line. For example to get the Github version of EpiModelHIV, we'd type `installgit statnet EpiModelHIV`. In this case we don't need to specify a subdirectory because the package is in the root directory of the repository. But with something like `tergmLite`, you'd need to specify the subdirectory: `installgit statnet tergmLite tergmLite`.
 
 ###Running jobs on Hyak
 1. **Set up your scripts**
@@ -379,9 +371,9 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
   * For a second simulation, we may want to submit a series of 7 subjobs to the **backfill** queue using the following syntax: `qsub -q bf -t 1-7 -v SIMNO=2 runsim.sh`. 
     * Backfill jobs execute on idle nodes throughout the cluster. They could be interrupted if the owner of the nodes needs them or every 4 hours, so if you run jobs on backfill: 1) be sure to frequently save intermittent results onto the disk and don't recalculate them after a new start, and 2) you can output the start time of jobs to track how much processor time the job has had. If you're using EpiModelHPC, this will happen automatically, but if you want to learn more about using the backfill queue, read this [page](http://wiki.cac.washington.edu/display/hyakusers/Hyak+Job+Scheduler). 
     * Note the `runsim.sh` file doesn't need to be changed. The default `-q` argument is `batch`, which submits jobs only to CSDE nodes, whereas `-q bf` submits them to the backfill.
-    * For backfill jobs, it is advsiable to set the runtime to 4 hours or 4:01:00, since you will be booted off at 4 hours anyways.
-    * The "-l" argument allows you to overwrite the job specifications in the PBS file. For instance, `qsub -q bf -t 1-7 -v SIMNO=2 -l walltime=04:00:00 runsim.sh` runs the script "runsim.sh" as a backfill job and tells the scheduler that it needs a walltime of 4 hours. To estimate walltime the first time you run a simulation, a rule of thumb is that for a network size of 10k, you will need 5 seconds per network simulated per time step. So if you have a simulation of 3 networks and 50 years of weekly time steps, you would need 5x3x52x50 = 11 hours. 
-    * Any `qsub` arguments can be placed together in a bash shell for easier execution and historical record. You could create a file called `master.sh` that contains the following. To execute this file and run the two commands, you would type `bash master.sh`.
+    * For backfill jobs, it is advisable to set the runtime to 4 hours or 4:01:00, since you will be booted off at 4 hours anyways.
+  * The "-l" argument allows you to overwrite the job specifications in the PBS file. For instance, `qsub -q bf -t 1-7 -v SIMNO=2 -l walltime=04:00:00 runsim.sh` runs the script "runsim.sh" as a backfill job and tells the scheduler that it needs a walltime of 4 hours. To estimate walltime the first time you run a simulation, a rule of thumb is that for a network size of 10k, you will need 5 seconds per network simulated per time step. So if you have a simulation of 3 networks and 50 years of weekly time steps, you would need 5x3x52x50 = 11 hours. 
+  * Any `qsub` arguments can be placed together in a bash shell for easier execution and historical record. You could create a file called `master.sh` that contains the following. To execute this file and run the two commands, you would type `bash master.sh`.
     ```{r eval=FALSE}
         #!/bin/bash
     
@@ -389,7 +381,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
         qsub -q bf -t 1-7 -v SIMNO=2 runsim.sh
     ```
  
-    * If you are a member of more than one group (i.e. CSDE and HPC club), specify which group's nodes you want to use with the group_list argument: `qsub -W group_list=hyak-groupname script.pbs`. To see the groups you're a member of, run the command `groups`.
+  * If you are a member of more than one group (i.e. CSDE and HPC club), specify which group's nodes you want to use with the group_list argument: `qsub -W group_list=hyak-groupname script.pbs`. To see the groups you're a member of, run the command `groups`.
 
 4. **Transfer data from Hyak to CSDE**
   * By default, our R script saves a series of R data files within the `data` subfolder of our shared drive on Hyak. For data analysis, we will transfer the minimum files to CSDE for interactive analysis using the `transdat` alias.
