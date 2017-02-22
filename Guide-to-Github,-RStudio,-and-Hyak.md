@@ -1,0 +1,33 @@
+##Audience and scope
+This document provides a guide to getting set up with GitHub, using RStudio, and running code through Hyak (a high-performance computing cluster at the University of Washington). This guide is intended for users affiliated with statnet or the Network Modeling Group at the University of Washington, but it could be used more broadly with modifications to the code.
+
+The big picture is as follows: Software packages and projects are housed on GitHub to facilitate version control and collaboration with Git. RStudio is used to build or edit packages and run analyses. You can access RStudio on your local computer or through the Center for Studies in Demography and Ecology (CSDE) [servers](https://csde.washington.edu/computing/resources/). Large scale simulations and other computationally-intensive tasks are done through Hyak. To transfer files between your local computer, the CSDE server, and Hyak, use a UNIX shell.
+
+##GitHub
+###Overview
+[GitHub](https://github.com) is an online platform for version control and collaboration. Git is the software GitHub is built around. Projects are organized in __repositories__, which can contain code, datasets, or any other files related to a project. You can create a __branch__ off the master version of a repository to make edits without changing the original files. This allows multiple people to work on a project simultaneously without interfering. To save and document your changes, you make a __commit__ with an associated 'commit message' to summarize why you made the changes. This works best if you commit often so that each commit corresponds to one idea or issue that you fixed. If you think your changes should be reflected in the master branch, submit a __pull request__. The owner of the master branch will review the differences in the content of your branch and the master, and will __merge__ the branches together if the changes are  accepted.
+
+###Account set up
+The first step to using GitHub is to sign up with a username and password. Do that here: https://github.com/. Then you can search for repositories, code, issues, or users. To join the statnet organization and get access to the group's coding repositories and documentation, search "statnet" in the search bar at the top. In the menu on the left, select "users," then, click on the statnet user profile. Some repositories are private, so you will need to request access.  
+
+###Contributing to GitHub repositories
+To download and contribute to GitHub repositories on your local computer, you can use the command-line interface (CLI), the GitHub graphical user interface (GUI), or you can work through RStudio directly.
+
+- To access __GitHub from the command line__, you first need to download and install [Git](https://git-scm.com/). Click "Downloads" and select the download link for your operating system. In the installation process, use the default options. 
+    + To interact with Git, open Git Bash (for Windows users - it should be in the Start Menu) or Terminal (for Mac users). These are both Unix shells. 
+    + Once in the shell, you need to configure your username and email so that your changes to the code will be flagged as coming from your Git account. This [cheat sheet](https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf) is a good reference for setting up and using Git at the command line, and this [tutorial](https://try.github.io/levels/1/challenges/1) will walk you through the basic commands. I'll summarize some of the important steps here: 
+        + To create a new repository, first change the working directory to the folder where you want the repository to be saved. Type `pwd` to see your current directory, and type `cd [directory path]` to change the current directory. 
+        + You may want to make a new directory folder for your repository, which you can do by typing `mkdir [directory_name]`. Then, to create a new repository, type `git init [project-name]`. 
+        + To clone a repository, type `git clone [url]`. 
+        + To create a branch, type `git branch [branchname]`. 
+        + For more on how to use the CLI , go to the section on [Unix](#unix).
+    + Open the repository in RStudio by going to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
+    
+- To access __GitHub from the GUI__, download the [Github Desktop app](https://desktop.github.com). From the App, you can clone projects from Github to be used in your local Rstudio by clicking on the plus sign in the upper lefthand corner. Cloning creates a local copy of the repository on your computer, which you can sync with the remote repository on GitHub. First, create a folder on your desktop to store the cloned project. Then select the "clone" option from the top of the window, as shown in the image below. If you've been added to statnet or if you have any repositories of your own, they should appear in the dropdown menu.  
+    ![](/Users/darcywhite/Documents/UW/Dissertation/Software guides and tutorials/Github RStudio and Hyak/Github_tutorial1.tiff)  
+    + Then select the the project you want to clone (e.g. Mardham). A box will pop up for you to name your clone and put it in the appropriate folder on your computer. After cloning, create a _branch_ so that you can work on the project in parallel with other users. At the top of the window, click the third icon from the left to create a branch.   
+    ![](/Users/darcywhite/Documents/UW/Dissertation/Software guides and tutorials/Github RStudio and Hyak/Github_tutorial2.tiff)  
+    + A graph will appear near the top of the window, showing your branch and the master branch. Any commits you make or any made to the master will be displayed here. If you want the changes you made in your branch to be reflected in the `master` repository, create a `pull request`. This makes your changes public so others can review them. Click the "pull request" button in the upper right, enter a title and description, and submit.
+    + Again, to open the repository in RStudio, go to File -> New Project -> Existing Directory, then navigate to the folder in which you saved your repository.
+    
+- To access __repositories directly from RStudio__, go to File -> New Project -> Version Control -> Git, and enter the repository URL, which you can find on GitHub by clicking the geen "Clone or download" button from within a repository page. Within RStudio, there is a tab in the upper right window called Git. From here you can see your changes, make commits, pull, and push. You can also access the command line from within RStudio by going to the Tools menu and selecting "Shell."
