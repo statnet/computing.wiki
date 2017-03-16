@@ -20,14 +20,23 @@ Software like R is loaded in a "module". You can see all the available modules o
 module available
 ```
 
-To load R, load the R module (there may a more current R version; it's your preference but more up-to-date is better):
+To load R, load the R module (there may a more current R version; it's your preference but more up-to-date is better). 
 ```sh
 module load r_3.2.4
 ```
 
+A newer version might be Microsoft's Open R:
+```sh
+module load msropen_3.3.2
+```
 Type `R` in the terminal to start R. Start installing packages interactively on CRAN as usual. Start with EpiModel and all of it's dependencies. If everything worked then you should see no error messages during the installation. You will likely get a message asking if you want to use a personal library, and the answer is yes.
 ```r
 install.packages("EpiModel", dependencies = TRUE)
+```
+
+You may get a message asking you whether you would like to create your own personal directory, if so, respond with yes. If you are using a more current version of R (such as Microsoft Open R 3.3.2), you may need to add a specific repository call to CRAN in order to install packages.
+```r
+install.packages("EpiModel", dependencies = TRUE, repos = "cran.rstudio.com")
 ```
 
 Install any other packages else you use on a regular basis at this point. Please feel free to create a list here for other users:
@@ -47,7 +56,7 @@ vi .bash_profile
 i
 ```
 
-Next, copy and paste the following Unix function into your file:
+Next, copy and paste the following Unix function into your file. If you are using a different version of R, replace `module load r_3.2.4` with `module load msropen_3.3.2` or whichever version of R you are using.
 ```sh
 installgit() {
   module load r_3.2.4;
@@ -76,4 +85,7 @@ We don't use the subdirectory because the R package is located in the root direc
 installgit statnet tergmLite tergmLite
 ```
 
-This R package is located in a subdirectory called `tergmLite` within the main repository.
+This R package used to be located in a subdirectory called `tergmLite` within the main repository, but is now stored and can be accessed with:
+```sh
+installgit statnet tergmLite
+```
