@@ -11,6 +11,10 @@ Make sure that your R library is set up with all the necessary packages on CRAN 
 install.packages("EpiModel", dependencies = TRUE)
 ```
 
+If you are using a more current version of R (such as Microsoft Open R 3.3.2), you may need to add a specific repository call to CRAN in order to install packages.
+```r
+install.packages("EpiModel", dependencies = TRUE, repos = "cran.rstudio.com")
+
 On these servers, we can use the `devtools` package to install Github repositories:
 ```r
 install.packages("devtools")
