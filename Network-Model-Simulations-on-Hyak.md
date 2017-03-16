@@ -66,7 +66,7 @@ echo
 ### App
 Rscript sim.R ${ALLARGS}
 ```
-The `#PBS` lines set the Hyak job submission options, while the Standard specs lines set a specific issue of memory utilization. The current version of R that we are using for building packages should be loaded. The final line runs the R script in batch mode, pulling from variables for `SIMNO` and `PBS_ARRAYID` and passing them into the R script as necessary.
+The `#PBS` lines set the Hyak job submission options, while the Standard specs lines set a specific issue of memory utilization. The current version of R that we are using for building packages should be loaded. If you are using a different version of R, replace `module load r_3.2.4` with `module load msropen_3.3.2` or whichever version of R you are using.The final line runs the R script in batch mode, pulling from variables for `SIMNO` and `PBS_ARRAYID` and passing them into the R script as necessary.
 
 
 ### Transferring Scripts from CSDE to Hyak
