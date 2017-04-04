@@ -4,7 +4,7 @@ This document provides a guide to getting set up with GitHub, using RStudio, and
 
 The big picture is as follows: Software packages and projects are housed on GitHub to facilitate version control and collaboration with Git. RStudio is used to build or edit packages and run analyses. You can access RStudio on your local computer or through the Center for Studies in Demography and Ecology (CSDE) [servers](https://csde.washington.edu/computing/resources/). Large scale simulations and other computationally-intensive tasks are done through Hyak. To transfer files between your local computer, the CSDE server, and Hyak, use a Unix shell.
 
-##Contents
+## Contents
 [Github](#Github)  
 [RStudio](#Rstudio)  
 [Unix](#unix)  
@@ -12,14 +12,14 @@ The big picture is as follows: Software packages and projects are housed on GitH
 
 
 <a name="Github"></a>
-##GitHub
-###Overview
+## GitHub
+### Overview
 [GitHub](https://github.com) is an online platform for version control and collaboration. Git is the software GitHub is built around. Projects are organized in __repositories__, which can contain code, datasets, or any other files related to a project. You can create a __branch__ off the master version of a repository to make edits without changing the original files. This allows multiple people to work on a project simultaneously without interfering. To save and document your changes, you make a __commit__ with an associated 'commit message' to summarize why you made the changes. This works best if you commit often so that each commit corresponds to one idea or issue that you fixed. If you think your changes should be reflected in the master branch, submit a __pull request__. The owner of the master branch will review the differences in the content of your branch and the master, and will __merge__ the branches together if the changes are  accepted.
 
-###Account set up
+### Account set up
 The first step to using GitHub is to sign up with a username and password. Do that here: https://github.com/. Then you can search for repositories, code, issues, or users. To join the statnet organization and get access to the group's coding repositories and documentation, search "statnet" in the search bar at the top. In the menu on the left, select "users," then, click on the statnet user profile. Some repositories are private, so you will need to request access.  
 
-###Contributing to GitHub repositories
+### Contributing to GitHub repositories
 To download and contribute to GitHub repositories on your local computer, you can use the command-line interface (CLI), the GitHub graphical user interface (GUI), or you can work through RStudio directly.
 * To access __GitHub from the command line__, you first need to download and install [Git](https://git-scm.com/). Click "Downloads" and select the download link for your operating system. In the installation process, use the default options. 
   * To interact with Git, open Git Bash (for Windows users - it should be in the Start Menu) or Terminal (for Mac users). These are both Unix shells. 
@@ -43,10 +43,10 @@ To download and contribute to GitHub repositories on your local computer, you ca
 [Return to top](#top)
 
 <a name="Rstudio"></a>
-##RStudio
+## RStudio
 RStudio is a user interface for R, which you can download [here](https://www.rstudio.com). You can also use RStudio on the CSDE server. You first need to [request](https://csde.washington.edu/services/computing/unix/help.shtml) a CSDE Unix account. Then you can use this [link](https://nori.csde.washington.edu:8787) to sign on to the RStudio nori server. To login, type your CSDE username and password.
 
-###Coding in R and RStudio
+### Coding in R and RStudio
 If you're new to R, there are a lot of helpful guides out there on the Internet. Here are some examples that I've found useful:  
 * [R Tutorial](http://www.cyclismo.org/tutorial/R/index.html) by Kelly Black at the University of      Georgia. This guide goes over how to input data, data types, basic operations, plotting, indexing, data management, basic statistical analyses, and programming basics (e.g. if statements, for loops, etc.).  
 * [Try R](http://tryr.codeschool.com/levels/1/challenges/1) on codeschool.com, sponsored by O'Reilly Media. This tutorial has 7 chapters with interactive activities to walk you through how to create variables, define functions, use vectors, matrices, data frames, etc.  
@@ -59,7 +59,7 @@ There are also manuals available on the R-project [website](https://www.r-projec
 In R, you can always type 'help' and the name of the function: ```help(function_name)``` or ```?function_name```. To find the documentation for an installed package, type ```help(package="package_name")```. Vignettes provide more detailed documentation on packages. To find available vignettes, type ```browseVignettes()``` and it will open an html page with a list of all vignettes for installed packages. To see vignettes for a specific package, type ```browseVignettes("package_name")```.
 
 
-###Working with GitHub repositories in RStudio
+### Working with GitHub repositories in RStudio
 After starting a new project with your cloned or branched repository, make sure you have a few important packages loaded.
 
 * `devtools` provides functions to facilitate package development. To install it, type `install.packages("devtools")`. Then load it with `library(devtools)`.
@@ -84,7 +84,7 @@ If you go to the Files tab in the lower right window of RStudio, you should see 
 * Depending on the repository, you may or may not see a `scenarios` folder. This will have examples of setup, estim, and sim files, which can be used as a template for the scripts you will write to run your model. 
 * If you are running simulations, create new directories for each one, each of which should have setup, estim, and sim files. Don't change the name of these files; if you do, they won't be called appropriately.
 
-###Editing or creating new modules and functions
+### Editing or creating new modules and functions
 Important notes:
 * If you want to modify some code, __don't edit the original file__. Instead, copy and paste into new files in the same folder as the originals and rename them. Be sure that you update the name wherever the new code/function is called, including in the setup and estim files.
 * Don't delete any of the header "@" information on any files you're revising. This information is important to process the files into the new build.
@@ -94,7 +94,7 @@ When you are ready, go to the Build menu and click "Build and Reload." When the 
 [Return to top](#top)
 
 <a name="unix"></a>
-##UNIX 
+## UNIX 
 UNIX is an operating system that provides a link between the user and the computer through the shell (a command line interpreter). Data in UNIX are organized into files, which are organized into directories. You can access unix using __Terminal__ if you have a Mac or __Git BASH__ or [__Putty__](http://www.putty.org) if you have a Windows computer.
 
 There are a bunch of online tutorials on Unix. Here are the links to a few: 
@@ -162,7 +162,7 @@ To get you started, some basic commands and shortcuts are outlined below. Note t
 [Return to top](#top)
 
 <a name="hyak"></a>
-##Hyak
+## Hyak
 Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of two clusters, each of which has hundreds of nodes, and each node has 16 processor cores and 128GB of memory. The nodes run on Linux, and there are four types of nodes designed for different tasks:
 * __Login nodes__: These are the nodes you arrive to when `ssh`ing into Hyak. They are used for:
           + Transferring data between Hyak, CSDE, and your local computer.
@@ -172,7 +172,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
 * __Compute nodes__: These are designed for large-scale simulations. CSDE and other research groups have "ownership" of some of these nodes. To connect to compute nodes, submit a job with `qsub`, rather than by trying to connect directly with `ssh`. The next section describes in more detail how to submit simulation jobs to CSDE nodes and/or other nodes. To exit computing nodes and return to the login node, type `exit`.
 * __Interactive node__: CSDE owns an interactive node specifically for running interactive computing jobs, such as running R interactively to test a simulation on small-scale or perform some data analysis. To connect to this node, use the `shell` alias defined above, which is shorthand for `qsub -q int -I`. This code tells Hyak that you want a node in the interactive queue and that the job is interactive. This node is _not_ connected to the internet, so don't try to use it to build packages or transfer data. It make take a few minutes for the scheduler to get resources available. The default walltime is 60 minutes.
 
-###Setting up your account and logging in
+### Setting up your account and logging in
 1. **Get an account**
   * To get an account, you need to have a UW NetID and an account sponsor. Typically the leading faculty member on the research group or the IT director of the academic unit. 
     * CSDE affiliates can access through CSDE: on this [page](https://csde.washington.edu/computing/resources/#Unix_HighPerformance) click "High-Performance CSDE Unix/Linux Systems" under the "Unix Systems" heading to learn how to get access to the CSDE Hyak nodes. 
@@ -248,7 +248,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
     * This will save time when transferring files between Hyak and CSDE to your local computer. (*NOTE: If you have a Mac computer, you don't really __need__ to use the CSDE servers for anything - you could just use R or RStudio on your local computer for basic estimation and analysis and then submit your runs to Hyak through terminal. However, there are added benefits to using the CSDE RStudio server: the server backs everything up regularly, and you can have code running even when your laptop is closed and you are off to lunch. For Windows users, the transfer of files from the local computer to Hyak is more cumbersome, so it's easier to use the CSDE servers.*)
   * If you have trouble connecting to Hyak, check out the [Hyak wiki](http://wiki.cac.washington.edu/display/hyakusers/Logging+In) - the issue may be with your DHCP configuration or with your shell, and the wiki has instructions for how to troubleshoot. 
 
-###Setting up aliases
+### Setting up aliases
 * Aliases in Linux are command shortcuts.
   * Log in to Hyak. Aliases are stored in a file called either `.bashrc` or `.bash_profile` in your home directory.
     * Look at what's currently in it `cat .bashrc`. If it says "no such file", try with `.bash_profile`.
@@ -260,7 +260,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
     * Similar aliases can be defined for your local computer. 
     * If you are transferring a lot of files between Hyak and your local computer, log on to Hyak in one session, then open another session to do the file transfers otherwise you'll have to enter your password and keygen number each time.
 
-###Loading and building packages
+### Loading and building packages
 * Using the build nodes to load R packages from CRAN
   * To use Hyak for R computing or analysis, you will need to load your R library onto Hyak. The first step is to log on to a build node by typing `build` (if you've defined a "build" alias, as described above). The software is loaded in "modules". To see the modules available on Hyak, type `module available`. 
     * Load the R module (you can specify the version number to load more up-to-date versions of R, which are usually better if they are listed as available): `module load r_3.2.5`. 
@@ -285,7 +285,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
           
     * Then save and close the file by typing `esc` and then `:wq`. This function will download any R package in a Git repository and install it for you. To do this, type `installgit <owner> <repository> <subdirectory>` into the command line. For example to get the Github version of EpiModelHIV, we'd type `installgit statnet EpiModelHIV`. In this case we don't need to specify a subdirectory because the package is in the root directory of the repository. But with something like `tergmLite`, you'd need to specify the subdirectory: `installgit statnet tergmLite tergmLite`.
 
-###Running jobs on Hyak
+### Running jobs on Hyak
 1. **Set up your scripts**
   * To run simulations on Hyak, you need an R script that sets up the simulation. An example R simulation script is:
   ```{r eval=FALSE}
@@ -397,7 +397,7 @@ Hyak is a shared scalable computing cluster operated by UW-IT. It is made up of 
       * You can also create an alias for this: `alias tobatch='mjobcts -m class=batch -m account=csde -m qos=csde` or `alias tobf='mjobctl -m class=bf =m account=csde-bf -m qos=csde-bf'`. Then when you execute this alias, type `tobatch <job_id>` or `tobf <jobid>`. 
       * If you are using array jobs, the job id would look like this: `job_id[#]` with the number indicating the job in the array. To change the mode fo all array jobs with a given master job ID, use: `tobatch x:<jobid>.*`.
 
-###Hyak file systems
+### Hyak file systems
 * Each Hyak group (i.e. CSDE) has a shared scratch directory under /gscratch/groupname which is shared among all Hyak nodes. The CSDE directory is `gscratch/csde`. Gscratch is not backed up. These directories have quotas based on the number of nodes owned by the group. To see the quota for CSDE, type `mmlsquota -j hyak-csde gscratch --blocksize G`.
 * Every Hyak user also has a home directory that is private. You can store ssh keys or login scripts here. Don't store large code files or do computation here, as this system is small and slow. These files are also not backed up. To check your home directory quota, type `mmlsquota home --block-size G`.
 * There is also a file directory in each node. These are accessible only to the local node, and are cleaned up after each job is complete. To keep data on the local scratch disk, creat a directory with your group name, i.e. `scr/csde`.
