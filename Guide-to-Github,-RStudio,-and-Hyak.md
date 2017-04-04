@@ -1,5 +1,5 @@
 <a name="top"></a>
-##Audience and scope
+## Audience and scope
 This document provides a guide to getting set up with GitHub, using RStudio, and running code through Hyak (a high-performance computing cluster at the University of Washington). This guide is intended for users affiliated with statnet or the Network Modeling Group at the University of Washington, but it could be used more broadly with modifications to the code.
 
 The big picture is as follows: Software packages and projects are housed on GitHub to facilitate version control and collaboration with Git. RStudio is used to build or edit packages and run analyses. You can access RStudio on your local computer or through the Center for Studies in Demography and Ecology (CSDE) [servers](https://csde.washington.edu/computing/resources/). Large scale simulations and other computationally-intensive tasks are done through Hyak. To transfer files between your local computer, the CSDE server, and Hyak, use a Unix shell.
