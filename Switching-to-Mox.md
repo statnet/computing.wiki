@@ -1,5 +1,8 @@
 This page describes how to transition to the newer generation of Hyak. Most of this information is taken from: 
 
+### Mox scheduler on Hyak wiki
+https://wiki.cac.washington.edu/display/hyakusers/Mox_scheduler
+
 ### Mox overview 
 https://wiki.cac.washington.edu/display/hyakusers/Hyak+HOWTO
 
