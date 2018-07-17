@@ -10,7 +10,7 @@ NOTE as of July 11, 2018 Hyak moved to the Slurm job scheduler. Much of the info
 
 ## Computing on Hyak (version 2): Switching to Slurm
 1. [Switching to Slurm](https://github.com/statnet/computing/wiki/Switching-to-Slurm)
-2. [Consult these run files](https://github.com/statnet/computing/slurm)
+2. [Consult these run files](https://github.com/statnet/computing/tree/master/slurm)
 
 ## Other
 
