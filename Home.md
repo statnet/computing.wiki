@@ -11,6 +11,9 @@ NOTE as of July 11, 2018 Hyak moved to the Slurm job scheduler. Much of the info
 ## Computing on Hyak (version 2): Switching to Slurm
 1. [Switching to Slurm](https://github.com/statnet/computing/wiki/Switching-to-Slurm)
 2. [Consult these run files](https://github.com/statnet/computing/tree/master/slurm)
+3. 
+4. [Hyak wiki 1](https://wiki.cac.washington.edu/display/hyakusers/Hyak+mox+Overview)
+5. [Hyak wiki 2](https://wiki.cac.washington.edu/display/hyakusers/Mox_scheduler)
 
 ## Other
 
