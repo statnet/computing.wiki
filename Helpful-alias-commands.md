@@ -17,5 +17,5 @@ alias shell='srun -N 1 -p csde -A csde  --time=24:00:00 --mem=50G --pty /bin/bas
 
 Check what is running in your queue:
 ```bash
-alias myq='squeue -u sjenness'
+alias myq='squeue -u <userid>'
 ```
