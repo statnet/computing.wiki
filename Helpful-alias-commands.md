@@ -14,3 +14,8 @@ This starts up an interactive session on a node (to demo scripts):
 ```bash
 alias shell='srun -N 1 -p csde -A csde  --time=24:00:00 --mem=50G --pty /bin/bash'
 ```
+
+Check what is running in your queue:
+```bash
+alias myq='squeue -u sjenness'
+```
