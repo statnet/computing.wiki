@@ -12,6 +12,8 @@
 
 [Slack](https://slack.com/downloads/)
 
+
+
 *You may need to submit an [IT Ticket](https://emory.service-now.com/sp/) if you do not have admin privileges.
 
 [RSPH IT Help Desk Information](https://www.sph.emory.edu/prospective_students/admitted_students/resources/rsph-technology/contact-it.php)
