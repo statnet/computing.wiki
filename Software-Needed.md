@@ -1,0 +1,11 @@
+[Box Sync](https://community.box.com/t5/Using-Box-Sync/Installing-Box-Sync/ta-p/85)
+
+[Git](https://git-scm.com/downloads)
+
+[GitHub Desktop](https://desktop.github.com/)
+
+[R](https://www.r-project.org/)
+
+[R Tools](https://cran.r-project.org/bin/windows/Rtools/)
+
+[R Studio](https://www.rstudio.com/products/rstudio/download/#download)
