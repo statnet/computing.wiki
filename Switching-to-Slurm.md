@@ -47,7 +47,7 @@ New: `squeue`
 `squeue -p csde`
 
 #### Personal
-`squeue -p kweiss2`
+`squeue -u kweiss2`
 
 #### Backfill
 `squeue -p ckpt`
