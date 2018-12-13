@@ -4,7 +4,7 @@ This document provides a guide to getting set up with GitHub, using RStudio, and
 
 The big picture is as follows: Software packages and projects are housed on GitHub to facilitate version control and collaboration with Git. RStudio is used to build or edit packages and run analyses. You can access RStudio on your local computer or through the Center for Studies in Demography and Ecology (CSDE) [servers](https://csde.washington.edu/computing/resources/). Large scale simulations and other computationally-intensive tasks are done through Hyak. To transfer files between your local computer, the CSDE server, and Hyak, use a Unix shell.
 
-__NOTE: Some of the instructions for working with Hyak may be out of date. A few updates have been added, but if some scripts or processes are not working, consult the [Hyak wiki](https://wiki.cac.washington.edu/display/hyakusers/WIKI+for+Hyak+users)
+__NOTE: Some of the instructions for working with Hyak may be out of date. A few updates have been added, but if some scripts or processes are not working, consult the [Hyak wiki](https://wiki.cac.washington.edu/display/hyakusers/WIKI+for+Hyak+users)__
 
 ## Contents
 [Github](#Github)  
