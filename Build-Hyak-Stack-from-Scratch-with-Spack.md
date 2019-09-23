@@ -51,12 +51,13 @@ spack install -j1 gcc
 
 ### 5. Reload Spack Environment
 
-Reload the Spack environment to identify the new GCC module that you have built, then load that module. The actual module name will look like `module load gcc-8.2.0-gcc-4.8.5-rhsxipz` but with different letters at the end; use tab after 8 to look it up with autocomplete.
+Reload the Spack environment to identify the new GCC module that you have built, then load that module with `spack load`.
 
 ```bash
 . spack/share/spack/setup-env.sh
-module load gcc-8[Tab to auto-complete]
+spack load gcc@X.X.X
 ```
+where `X.X.X` is the version of GCC that you just installed.
 
 Tell Spack to add this new compiler to the list with:
 ```bash
@@ -65,8 +66,24 @@ spack compiler find
 
 ### 6. Build R
 
-This will build the latest version of R with the new GCC (if you have another version of GCC, sub in that version for 8.2.0.
+This will build the latest version of R with the new GCC.
 
 ```bash
-spack install -j1 r %gcc@8.2.0
+spack install -j1 r %gcc@X.X.X
+```
+
+where `X.X.X` is the version of GCC that you just installed.
+
+If you want to build an older version of R, specify it like this:
+
+```bash
+spack install -j1 r@Y.Y.Y %gcc@X.X.X
+```
+
+where `Y.Y.Y` is the version of R that you want. 
+
+You can look up all available versions of R for download with:
+
+```bash
+spack info r
 ```
