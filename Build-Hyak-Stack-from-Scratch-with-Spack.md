@@ -49,6 +49,10 @@ Install the spack gcc package. This takes a while, around 2.5 hours, so just let
 spack install -j1 gcc 
 ```
 
+#### Set MODULEPATH
+
+For the time being, due to a potential bug in Spack, it is necessary to manually specify the `MODULEPATH` in `.bashrc` as shown here: https://github.com/statnet/computing/tree/master/build#updating-your-modulepath.
+
 ### 5. Reload Spack Environment
 
 Reload the Spack environment to identify the new GCC module that you have built, then load that module with `spack load`.
