@@ -1,4 +1,5 @@
-## Computing on Hyak (Slurm Updated)
+## Computing
+### Computing on Hyak (Slurm Updated)
 1. [Switching to Slurm](https://github.com/statnet/computing/wiki/Switching-to-Slurm)
 2. [Loading R and R Packages](https://github.com/statnet/computing/wiki/build)
 3. [Example Runfiles](https://github.com/statnet/computing/tree/master/slurmLite)
@@ -6,6 +7,24 @@
 5. [Hyak wiki 1](https://wiki.cac.washington.edu/display/hyakusers/Hyak+mox+Overview)
 6. [Hyak wiki 2](https://wiki.cac.washington.edu/display/hyakusers/Mox_scheduler)
 
-## Other
-
+### Other
 1. [Rstudio Server on CSDE](https://github.com/statnet/computing/wiki/Rstudio-Server-on-CSDE)
+
+
+## EpiModel Lab - Onboarding
+[About EpiModel](https://www.epimodel.org/)
+
+### R Tutorials
+1. [R Programming - Coursera](https://github.com/statnet/computing/wiki/R-Programming-Coursera-Class)
+2. [Hadley Wickham - Advanced R](https://github.com/statnet/computing/wiki/Hadley-Wickham---Advanced-R)
+3. [Hadley Wickham - R Packages](https://github.com/statnet/computing/wiki/Hadley-Wickham---R-Packages)
+
+### Software and Configurations
+1. [Required Software](https://github.com/statnet/computing/wiki/Software-Needed)
+2. [Configuring RStudio for EpiModel Development](https://github.com/statnet/computing/wiki/Recommended-RStudio-Configurations-for-EpiModel-Development)
+
+### EpiModel Development with Github and Rstudio
+1. [Guide to Github, RStudio, and Hyak](https://github.com/statnet/computing/wiki/Guide-to-Github,-RStudio,-and-Hyak)
+2. [Working with Github Repositories](https://github.com/statnet/computing/wiki/Working-with-GitHub-Repositories)
+3. [EpiModel Development Workflow](https://github.com/statnet/computing/wiki/EpiModel-Development-Workflow)
+4. [Note Regarding R Build Issue Workaround](https://github.com/EpiModel/onboarding/wiki/R-Build-Workaround-for-Windows)
