@@ -9,6 +9,7 @@
 
 ### Other
 1. [Rstudio Server on CSDE](https://github.com/statnet/computing/wiki/Rstudio-Server-on-CSDE)
+2. [R Package Reproducibility and Reprex](https://github.com/statnet/computing/wiki/Useful-tips-for-package-development-and-reprex)
 
 
 ## EpiModel Lab - Onboarding
