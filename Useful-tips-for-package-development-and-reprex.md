@@ -33,6 +33,23 @@ devtools::dev_mode(on = TRUE, path = my_dev)
 ```
 FYI, if you're using `install_github`, you'll need to be careful about package dependencies.  In my example above, `ergm-private@dev` depends on updated versions of `network@master` and `statnet.common@master`.  For those dependencies to be *automatically* installed, the `DESCRIPTION` file in the `ergm-private` repo needs to include a line identifying the `remotes` to check.  Pavel has now included that line in the `statnet` package `DESCRIPTION` files:  [here is an example](https://github.com/statnet/ergm-private/blob/cf0a45a2b8107ba44a97d101bceba0bf35ac55a0/DESCRIPTION#L173-L174)
 
+To load these packages you need to specify the library location, and (unless you have modified your `.libPath` search order) you need to load all of the dependencies in reverse order, since the non-dev packages are still in first position to be loaded.  In my case, this would be:
+```
+# make sure these are the DEV versions
+library(network, lib.loc = "~/R-dev")
+library(statnet.common, lib.loc = "~/R-dev")
+library(ergm, lib.loc = "~/R-dev")
+library(ergm.ego) #doesn't change
+```
+Finally, if you're running the comparisons sequentially (say, in a markdown file), you'll need to unload the first set of packages before you can load the next:
+```
+# detach CRAN packages
+detach("package:ergm.ego", unload = TRUE)
+detach("package:ergm", unload = TRUE)
+detach("package:network", unload = TRUE)
+detach("package:statnet.common", unload = TRUE)
+```
+
 # 2. Generating reprex with `ergms`
 
 To debug someone else's `ergm` analysis, we often need access to the data they are using, as well as the script.  A very neat way to bundle all of this up is the `trace()` function.  Looking at the documentation for this function, I honestly don't know how Pavel figured out it could be used for this purpose.  So here is an example from a model we just debugged:
