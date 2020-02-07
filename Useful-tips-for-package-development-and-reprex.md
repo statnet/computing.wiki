@@ -41,7 +41,7 @@ library(statnet.common, lib.loc = "~/R-dev")
 library(ergm, lib.loc = "~/R-dev")
 library(ergm.ego) #doesn't change
 ```
-Finally, if you're running the comparisons sequentially (say, in a markdown file), you'll need to unload the first set of packages before you can load the next:
+Finally, if you're running the package comparisons sequentially from a script/markdown file, you'll need to unload the first set of packages before you can load the next:
 ```
 # detach CRAN packages
 detach("package:ergm.ego", unload = TRUE)
