@@ -23,6 +23,7 @@
 ### Software and Configurations
 1. [Required Software](https://github.com/statnet/computing/wiki/Software-Needed)
 2. [Configuring RStudio for EpiModel Development](https://github.com/statnet/computing/wiki/Recommended-RStudio-Configurations-for-EpiModel-Development)
+3. [Create a Github Personal Access Token](https://happygitwithr.com/github-pat.html)
 
 ### EpiModel Development with Github and Rstudio
 1. [Guide to Github, RStudio, and Hyak](https://github.com/statnet/computing/wiki/Guide-to-Github,-RStudio,-and-Hyak)
