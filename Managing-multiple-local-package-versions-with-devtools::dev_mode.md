@@ -4,14 +4,14 @@ This is one purpose of `devtools::dev_mode`.  When activated, `dev_mode` creates
 
 Here we cover:
 
-[Using devtools::dev_mode to install/load packages](#installing-packages-from-github)
+- [Installing packages from GitHub with `devtools::dev_mode`](#installing-packages-from-github-with--devtools--dev-mode-)
+- [Installing and loading a consistent set of statnet packages into a directory of your choice](#installing-and-loading-a-consistent-set-of-statnet-packages-into-a-directory-of-your-choice)
+  * [Using `dev_mode`](#using--dev-mode-)
+  * [Not using `dev_mode`](#not-using--dev-mode-)
+- [Checking what versions are installed](#checking-what-versions-are-installed)
+- [A note on package dependencies](#a-note-on-package-dependencies)
 
-[Specifying folders for install/loading a consistent package set](#installing-and-loading-a-consistent-set)
-
-[Checking loaded package versions with sessioninfo::package_info](#checking-what-versions)
-
-[Specifying remote package dependencies](#caution:-package-dependencies)
-
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 ## Installing packages from GitHub with `devtools::dev_mode`
 
 The `devtools` documentation is typically terse.  Here's a minimal example, to install the `dev` branch of `ergm-private`:
@@ -57,7 +57,7 @@ Given the dependencies among the statnet packages, it is important to ensure tha
 
 ### Using `dev_mode`
 
-The identification of dependencies is often *automated* in the package `DESCRIPTION` file [see details below](#caution:-package-dependencies), so in most cases you won't need to specify them in the installation process. To keep the set together, the best practice is to have multiple local folders for your R libraries, each folder dedicated to a specific version.  For example, I use 
+The identification of dependencies is often *automated* in the package `DESCRIPTION` file [see details below](#a-note-on-package-dependencies), so in most cases you won't need to specify them in the installation process. To keep the set together, the best practice is to have multiple local folders for your R libraries, each folder dedicated to a specific version.  For example, I use 
 
 * the default folder for the CRAN releases (`~\Documents\R\win-library\4.0` on Windows), 
 
@@ -117,7 +117,7 @@ sessioninfo::package_info(pkgs = c("network", "networkDynamic", "statnet.common"
                                    "ARTnetData", "ARTnet"), dependencies = FALSE)
 ```
 
-## Caution: Package dependencies
+## A note on package dependencies
 
 If you're using `install_github`, you'll need to be careful about package dependencies.  In my example above, `ergm-private@dev` depends on updated versions of `network@master` and `statnet.common@master`.  
 
