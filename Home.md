@@ -10,7 +10,8 @@
 ### Other
 1. [Rstudio Server on CSDE](https://github.com/statnet/computing/wiki/Rstudio-Server-on-CSDE)
 2. [R Package Reproducibility and Reprex](https://github.com/statnet/computing/wiki/Useful-tips-for-package-development-and-reprex)
-
+3. [Managing multiple local package versions](https://github.com/statnet/computing/wiki/Managing-multiple-local-package-versions-with-devtools::dev_mode)
+4. [Quick way to update all local packages after R version bump](https://github.com/statnet/computing/wiki/Easy-way-to-re-install-all-packages-after-updating-R)
 
 ## EpiModel Lab - Onboarding
 [About EpiModel](https://www.epimodel.org/)
