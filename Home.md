@@ -27,7 +27,7 @@
 3. [Create a Github Personal Access Token](https://happygitwithr.com/github-pat.html)*
 
 *Once you have your personal access token, from a console window you can type `usethis::edit_r_environ()` to open your .Renviron file.
-Then add this line:  `GITHUB_PAT={your token here}`.  Note that .Renviron is just a text file, so you can edit it directly as well. 
+Then add this line:  `GITHUB_PAT= pasteYourTokenHere`.  Note that .Renviron is just a text file, so you can edit it directly as well. 
 
 ### EpiModel Development with Github and Rstudio
 1. [Guide to Github, RStudio, and Hyak](https://github.com/statnet/computing/wiki/Guide-to-Github,-RStudio,-and-Hyak)
