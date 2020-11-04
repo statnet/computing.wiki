@@ -1,4 +1,4 @@
-## This page is a was temporarily populated with content of EpiModel development page
+## This page temporarily populated with content of EpiModel development page
 
 The procedure for ergm will be slightly different than for EpiModel.  This page is being updated accordingly and it should be ready by Nov. 5.
 
