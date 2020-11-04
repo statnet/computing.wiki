@@ -1,5 +1,8 @@
 ## This page temporarily populated with content of EpiModel development page.
 
+The procedure for ergm will be slightly different than for EpiModel.  This page will be updated accordingly:  If you're reading these words, come back
+in two hours.
+
 ## Initial Setup:
 **Establish a (Local) Clone of the EpiModel Github Repository**
 
