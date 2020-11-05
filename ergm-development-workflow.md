@@ -3,7 +3,7 @@
 The procedure for ergm will be slightly different than for EpiModel.  This page is being updated accordingly and it should be ready by Nov. 5.
 
 ## Initial Setup:
-**Fork the ergm GitHub Repository
+**Fork the ergm GitHub Repository**
 
 1. Either (a) visit https://github.com/statnet/ergm, click "Fork" near the upper right, and choose your own GitHub repository in which to fork 
 the ergm repository; or (b) use your own local GitHub client (e.g., GitHub Desktop) to create a fork of statnet/ergm in your own GitHub repository.
