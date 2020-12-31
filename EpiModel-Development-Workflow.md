@@ -39,8 +39,8 @@ Make updates to files according to the root cause of the issue or the requiremen
 1. Install the following packages:
 
 * EpiModel - ex. install.packages("EpiModel")
-* Devtools
-* Testthat
+* devtools
+* testthat
 
 2. Code!
 
