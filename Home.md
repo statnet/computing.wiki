@@ -38,3 +38,6 @@ Then add this line:  `GITHUB_PAT= pasteYourTokenHere`.  Note that .Renviron is j
 ## ergm Package Development with Github and (optionally) RStudio
 
 1. [ergm Development Workflow](https://github.com/statnet/computing/wiki/ergm-development-workflow)
+
+## Using Rpubs
+1. [Fixing embedded link errors](https://github.com/statnet/computing/wiki/Rpubs)
