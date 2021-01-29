@@ -5,5 +5,5 @@ Sometimes embedded urls do not function properly in `html` documents produced wi
 See [this Rstudio post](https://support.rstudio.com/hc/en-us/articles/201105636-Using-external-links-in-RPubs) for an explanation.  The solution is to use explicit `html` syntax, as noted there.  The solution on that page has one small error (an extraneous `\`), so here is the corrected version.
 
 ```
-<a href="url" target="_top">(text)</a>
+<a href="url here" target="_top">(text to display here)</a>
 ```
