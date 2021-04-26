@@ -43,12 +43,12 @@ revdepcheck::revdep_email()
 
 ## Output from the package
 
-The output is stored in a new `revdep` folder in the repository.  You'll want to commit this to the GH repo so others can see the results (esp. the revdep package maintainers).  
+The output is stored in a new `revdep` folder in the repository.  You'll want to commit this to the GH repo so others can see the results (esp. the revdep package maintainers).  Key files are in `.md` format so they are nicely formatted for online viewing.
 
 Key output files include:
 
 * `README.md` -- a summary of the checks that produced warnings or errors (best short summary)  
-* two files with detailed info on `problems` and `failures` (useful for dependent package maintainers also)
+* two .md files with detailed info on `problems` and `failures` (useful for dependent package maintainers also)
 * `email.yml` -- a template for the automation of emails to dependent package maintainers.  You'll need to edit this if you want to use it.
 
 
