@@ -5,5 +5,5 @@ setwd("folder.with.htmlfile")
 result <- markdown::rpubsUpload(title='my.title',
                                 htmlFile='html.file.you.want.to.upload')
 
-browseURL(result$continueUrl
+browseURL(result$continueUrl)
 ```
