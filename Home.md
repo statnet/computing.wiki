@@ -42,3 +42,4 @@ Then add this line:  `GITHUB_PAT= pasteYourTokenHere`.  Note that .Renviron is j
 
 ## Using Rpubs
 1. [Fixing embedded link errors](https://github.com/statnet/computing/wiki/Rpubs)
+2. [Publishing existing html files to Rpubs](https://github.com/statnet/computing/wiki/Publish-existing-html-to-Rpubs)
