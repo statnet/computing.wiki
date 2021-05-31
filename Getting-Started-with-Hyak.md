@@ -25,9 +25,9 @@ vi config
 
 Press `i` to get into interactive mode, then add this to the file:
 ```sh
-Host hyak hyak.washington.edu
+Host mox mox.hyak.uw.edu
     User <your hyak username>
-    HostName hyak.washington.edu
+    HostName mox.hyak.uw.edu
     ControlPath ~/.ssh/master-%r@%h:%p
     ControlMaster auto
     ControlPersist yes
@@ -50,7 +50,7 @@ To close `vi`, press `esc` then `:wq`.
 
 Now in the terminal window, you can log on to hyak just with:
 ```sh
-ssh hyak
+ssh mox
 ```
 
 Once you are logged on to hyak, set up the config file there to easily switch between hyak and CSDE linux nodes. Follow the same procedures to open the `config` file on hyak, entering the following lines:
