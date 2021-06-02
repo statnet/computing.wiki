@@ -1,3 +1,13 @@
+## Setting up an account
+
+To use the CSDE Hyak nodes (Klone is latest generation, as of 4/2021), all of the following are required:
+
+- CSDE Computing admins must add your UW NetID to the group “u_hyak_csde” to enable access. Request Hyak access from csde_help@u.washington.edu.
+- You need to have DUO two-factor enrollment enabled on your UWNETID. CSDE Help must do this on your behalf if you are not a current UW member. If you are a current UW member you can enroll your device yourself
+- You must [enroll a compatible two factor device in the UW Duo system](https://itconnect.uw.edu/security/uw-netids/2fa/).
+- You must add the Hyak server and the Lolo server (storage system) to your UW NetID self-services pages. To do this, [click here](https://uwnetid.washington.edu/manage/), click “Computing Services,” check the the “Hyak Server” and “Lolo Server” boxes in the “Inactive Services” section, click “Subscribe” at the bottom of the page, and click “Finish.” After subscribing, it may take up to an hour to be fully provisioned.
+
+
 ## Helpful Hyak Links
 
 * The official [Hyak Wiki](https://wiki.cac.washington.edu/display/hyakusers/WIKI+for+Hyak+users)
