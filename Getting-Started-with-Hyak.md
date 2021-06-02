@@ -1,6 +1,6 @@
 ## Helpful Hyak Links
 
-* The official [Hyak Wiki](https://sig.washington.edu/itsigs/WIKI_for_Hyak_users)
+* The official [Hyak Wiki](https://wiki.cac.washington.edu/display/hyakusers/WIKI+for+Hyak+users)
 * At login, do you get the message: `Sorry, that's not a good PRN`? Then [Reset your PRN](https://uwnetid.washington.edu/manage/?entrust) 
 
 ## Hyak Linux Scripts
