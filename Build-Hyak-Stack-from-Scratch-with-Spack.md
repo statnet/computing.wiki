@@ -2,14 +2,19 @@ This page describes the steps needed on Hyak to build the latest version of R wi
 
 ### 1. Work on the build node. 
 
-For Hyak, run:
-```bash
-srun -p build --time=6:00:00 --mem=100G --pty /bin/bash
-```
-
 For Mox, run:
 ```bash
 srun -p build --time=6:00:00 --mem=40G --pty /bin/bash
+```
+
+TODO, add Klone:
+```
+TODO
+```
+
+For RSPH HPC, run:
+```bash
+srun -N 1 -n 1 --cpus-per-task=32 -p day-long-cpu --time=4:00:00 --mem=180G --pty /bin/bash
 ```
 
 These are good functions to set up aliases for. (TODO: Link to alias page)
@@ -37,7 +42,7 @@ spack compiler find
 If you are having any challenges with compiling GCC, below, you have have a previous version of this compiler configuration file. In this case, just clear that all out and restart with the following. Note, replace `sjenness` with your Hyak user name.
 
 ```bash
-rm -r -f /usr/lusers/sjenness/.spack
+rm -rf ~/.spack
 spack compiler find
 ```
 
@@ -46,12 +51,13 @@ spack compiler find
 Install the spack gcc package. This takes a while, around 2.5 hours, so just let it run.
 
 ```bash
-spack install -j1 gcc 
+spack install gcc 
 ```
 
-#### Set MODULEPATH
-
-For the time being, due to a potential bug in Spack, it is necessary to manually specify the `MODULEPATH` in `.bashrc` as shown here: https://github.com/statnet/computing/tree/master/build#updating-your-modulepath.
+If you need/want to run this on one core, use:
+```bash
+spack install -j1 gcc 
+```
 
 ### 5. Reload Spack Environment
 
@@ -73,7 +79,7 @@ spack compiler find
 This will build the latest version of R with the new GCC.
 
 ```bash
-spack install -j1 r %gcc@X.X.X
+spack install r %gcc@X.X.X
 ```
 
 where `X.X.X` is the version of GCC that you just installed.
@@ -81,7 +87,7 @@ where `X.X.X` is the version of GCC that you just installed.
 If you want to build an older version of R, specify it like this:
 
 ```bash
-spack install -j1 r@Y.Y.Y %gcc@X.X.X
+spack install r@Y.Y.Y %gcc@X.X.X
 ```
 
 where `Y.Y.Y` is the version of R that you want. 
@@ -90,4 +96,10 @@ You can look up all available versions of R for download with:
 
 ```bash
 spack info r
+```
+
+When complete, you can review the set of available spack packages with:
+
+```bash
+spack find
 ```
