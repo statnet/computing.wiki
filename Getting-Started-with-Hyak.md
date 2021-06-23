@@ -118,8 +118,8 @@ alias gsr='cd /gscratch/csde/sjenness'
 
 As you will learn next, there are four types of nodes on the Hyak cluster. These aliases start up jobs on the interactive node and build node, respectively.
 ```sh
-alias shell='qsub -q int -l walltime=10:00:00 -I'
-alias build='qsub -q build -l walltime=01:00:00 -I'
+alias shell='srun -N 1 -p csde -A csde  --time=24:00:00 --mem=50G --pty /bin/bash'
+alias build='srun -p build  --time=2:00:00 --mem=20G --pty /bin/bash'
 ```
 
 The `scp` command is short for secure copy, and it is the way to transfer files between Hyak and outside computers. The first command here transfers data from Hyak to CSDE (and specifically, `.rda` files from that specific folder on Hyak to that specific folder on CSDE's libra node). The second command transfers scripts from CSDE to Hyak (and specifically any files ending with `.R` or `.s` from that specific folder on libra to that specific folder on Hyak).
