@@ -35,6 +35,9 @@ Then add this line:  `GITHUB_PAT= pasteYourTokenHere`.  Note that .Renviron is j
 3. [EpiModel Development Workflow](https://github.com/statnet/computing/wiki/EpiModel-Development-Workflow)
 4. [Note Regarding R Build Issue Workaround](https://github.com/EpiModel/onboarding/wiki/R-Build-Workaround-for-Windows)
 
+## Reproducible environments
+1. [renv overview for local and Hyak use](https://github.com/statnet/computing/tree/master/reproducible_env)
+
 ## ergm Package Development with Github and (optionally) RStudio
 
 1. [ergm Development Workflow](https://github.com/statnet/computing/wiki/ergm-development-workflow)
