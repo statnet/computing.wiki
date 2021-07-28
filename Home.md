@@ -24,10 +24,8 @@
 ### Software and Configurations
 1. [Required Software](https://github.com/statnet/computing/wiki/Software-Needed)
 2. [Configuring RStudio for EpiModel Development](https://github.com/statnet/computing/wiki/Recommended-RStudio-Configurations-for-EpiModel-Development)
-3. [Create a Github Personal Access Token](https://happygitwithr.com/github-pat.html)*
+3. [Create and managing Github Personal Access Tokens](https://github.com/statnet/computing/wiki/Managing-GIT-credentials)
 
-*Once you have your personal access token, from a console window you can type `usethis::edit_r_environ()` to open your .Renviron file.
-Then add this line:  `GITHUB_PAT= pasteYourTokenHere`.  Note that .Renviron is just a text file, so you can edit it directly as well. 
 
 ### EpiModel Development with Github and Rstudio
 1. [Guide to Github, RStudio, and Hyak](https://github.com/statnet/computing/wiki/Guide-to-Github,-RStudio,-and-Hyak)
