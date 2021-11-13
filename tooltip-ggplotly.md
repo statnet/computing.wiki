@@ -1,7 +1,7 @@
 You can add interactive hover-based tooltips by pairing `ggplot2::ggplot` with `plotly::ggplotly`.  The basic workflow is:
 
-p <- ggplot(... aes(..., text = <variable and/or text you want>), ...)
-ggplotly(p, tooltip = "text")
+`p <- ggplot(... aes(..., text = <variable and/or text you want>), ...)`  
+`ggplotly(p, tooltip = "text")`
 
 Reprex:
 
