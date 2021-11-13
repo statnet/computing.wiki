@@ -46,5 +46,5 @@
 2. [Publishing existing html files to Rpubs](https://github.com/statnet/computing/wiki/Publish-existing-html-to-Rpubs)
 
 ## ggplot tips and tricks
-1. [Adding tooltips with ggplotly](https://github.com/statnet/computing/wiki/tooltip-ggplotly)
-2. [Adding subtitles with ggplotly](https://github.com/statnet/computing/wiki/tooltip-ggplotly)
+1. [Adding tooltips with ggplotly](https://github.com/statnet/computing/wiki/Tooltips-with-ggplotly)
+2. [Adding subtitles with ggplotly](https://github.com/statnet/computing/wiki/Subtitles-with-ggplotly)
