@@ -44,3 +44,7 @@
 ## Using Rpubs
 1. [Fixing embedded link errors](https://github.com/statnet/computing/wiki/Embedded-URL-problems)
 2. [Publishing existing html files to Rpubs](https://github.com/statnet/computing/wiki/Publish-existing-html-to-Rpubs)
+
+## ggplot tips and tricks
+1. [Adding tooltips with ggplotly](https://github.com/statnet/computing/wiki/tooltip-ggplotly)
+2. [Adding subtitles with ggplotly](https://github.com/statnet/computing/wiki/tooltip-ggplotly)
