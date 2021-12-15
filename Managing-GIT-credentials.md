@@ -1,27 +1,33 @@
+Note:  these things do change over time, so if the links are broken, let @martinamorris know.
+
 # Create your PAT
 
-[Instructions here](https://happygitwithr.com/github-pat.html)
- 
-# Add the PAT to your `r_envrion` file
+2 ways to do this:
 
-Once you have your personal access token, from a console window you can type 
+1. On GitHub [Instructions here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
 
-`usethis::edit_r_environ()`
- 
-to open your .Renviron file. Then add this line: 
+2. With the `usethis` package [Instructions here](https://happygitwithr.com/https-pat.html?q=github%20pat#get-a-pat)
 
-`GITHUB_PAT= pasteYourTokenHere` 
+# Store your PAT
 
-Note that .Renviron is just a text file, so you can edit it directly as well.
+The easiest way to add the GIT credentials to your environment is to use one of the credential manager packages, because the protocols keep changing, and the packages will usually keep current so you don't need to.
 
-# Deleting password authentication (if necessary)
+Using the `gitcred` package [Instructions here](https://happygitwithr.com/https-pat.html?q=github%20pat#store-pat)
 
 ```
 install.packages("gitcreds")
 library(gitcreds)
+gitcreds::gitcreds_set()
+```
+
+Add your PAT
+
+# Deleting password authentication (if necessary)
+
+```
 gitcreds_set()
+```
 
 select  "replace these credentials"
 Put in your PAT.
 Restart R.
-```
