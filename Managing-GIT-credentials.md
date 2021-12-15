@@ -22,7 +22,9 @@ gitcreds::gitcreds_set()
 
 Add your PAT
 
-# Deleting password authentication (if necessary)
+# Modifying password authentication (if necessary)
+
+PATs expire, and to replace yours you just need to repeat the process, and
 
 ```
 gitcreds_set()
