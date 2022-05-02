@@ -6,6 +6,7 @@
 4. [Helpful aliases](https://github.com/statnet/computing/wiki/Helpful-alias-commands)
 5. [Hyak wiki 1](https://wiki.cac.washington.edu/display/hyakusers/Hyak+mox+Overview)
 6. [Hyak wiki 2](https://wiki.cac.washington.edu/display/hyakusers/Mox_scheduler)
+7. [Slurm presentation](https://www.dropbox.com/s/mok0rqrg9ix5puf/EpiModel-Scenarios-HPC.mp4)
 
 ### Other
 1. [Rstudio Server on CSDE](https://github.com/statnet/computing/wiki/Rstudio-Server-on-CSDE)
