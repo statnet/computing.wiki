@@ -37,10 +37,15 @@
 ## Reproducible environments
 1. [renv overview for local and Hyak use](https://github.com/statnet/computing/tree/master/reproducible_env)
 
-## ergm Package Development with Github and (optionally) RStudio
+## Statnet packages
+
+### ergm Package Development with Github and (optionally) RStudio
 
 1. [ergm Development Workflow](https://github.com/statnet/computing/wiki/ergm-development-workflow)
 2. [Reverse Dependency checking with `revdepcheck`](https://github.com/statnet/computing/wiki/revdepcheck)
+
+### ergm debugging
+1. [reprex using trace to eliminate the need for network data transfer](https://github.com/statnet/computing/wiki/Easy-reprex-for-ergm-with-protected-data:-the-trace-function)
 
 ## Using Rpubs
 1. [Fixing embedded link errors](https://github.com/statnet/computing/wiki/Embedded-URL-problems)
