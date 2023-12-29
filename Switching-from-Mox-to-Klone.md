@@ -1,4 +1,4 @@
-### **Caution**: I began taking these notes around Step 6, and had to go back and remember the previous ones. It's possible I've forgotten to include something before that point.
+**Caution**: I began taking these notes around Step 6, and had to go back and remember the previous ones. It's possible I've forgotten to include something before that point.
 
 1. **Log into Klone**: `ssh userID@klone.hyak.uw.edu.` If you do so from RStudioServer, you may want to create an alias for this.  In the file .ssh/config, add the text below; then you can just use `ssh klone`. You probably already have comparable text for mox:
 
